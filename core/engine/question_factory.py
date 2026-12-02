@@ -909,6 +909,27 @@ def _attach_newton_widget():
 _attach_newton_widget()
 
 
+# ── Heating-curve (specific latent heat) simulator ───────────────────────────
+# core/data/specific_latent_heat_widget.html: heating curve for different materials.
+from utils.widgets import with_latent_widget
+
+_LATENT_TOPICS = [
+    ("National 5", "Properties", "Heat",
+        ["Specific Latent Heat", "Heating Then Boiling", "Latent Heat with Power",
+         "Heating Curves and Heat Loss"]),
+]
+
+
+def _attach_latent_widget():
+    for qual, unit, topic, types in _LATENT_TOPICS:
+        entry = QUAL_REGISTRY[qual][unit][topic]
+        for qtype in types:
+            entry[qtype] = with_latent_widget(entry[qtype])
+
+
+_attach_latent_widget()
+
+
 # ── Exam Style ────────────────────────────────────────────────────────────────
 # Each N5 and Higher unit has an "Exam Style" topic: multi-part questions in the
 # style of SQA papers that cut across the unit's topics. Each part is tagged with

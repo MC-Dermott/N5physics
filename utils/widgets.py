@@ -27,3 +27,23 @@ def with_newton_widget(gen):
         return add_newton_widget(gen(*args, **kwargs))
     wrapped._newton_wrapped = True
     return wrapped
+
+
+_LATENT_HTML = (_DATA / "specific_latent_heat_widget.html").read_text(encoding="utf-8")
+_LATENT_TITLE = "Heating Curve Simulator"
+
+
+def add_latent_widget(question):
+    """Attach the specific latent heat heating-curve simulator to a question."""
+    extras = question.metadata.setdefault("extra_widgets", [])
+    if not any(w["title"] == _LATENT_TITLE for w in extras):
+        extras.append({"title": _LATENT_TITLE, "html": _LATENT_HTML, "height": 1500})
+    return question
+
+
+def with_latent_widget(gen):
+    """Wrap a question generator so every question it returns carries the heating-curve simulator."""
+    @functools.wraps(gen)
+    def wrapped(*args, **kwargs):
+        return add_latent_widget(gen(*args, **kwargs))
+    return wrapped
