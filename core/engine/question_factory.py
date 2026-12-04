@@ -355,6 +355,15 @@ QUAL_REGISTRY = {
                 "Wavelength from Distance, Time and Frequency":    s3w.gen_wavelength_from_distance_time_frequency,
                 "New Wavelength When Frequency Changes":           s3w.gen_new_wavelength_when_frequency_changes,
             },
+            "Diffraction": {
+                "What Diffraction Is":                  s3w.gen_diffraction_meaning,
+                "What Stays the Same":                  s3w.gen_diffraction_unchanged,
+                "Waves After a Gap":                    s3w.gen_diffraction_after_gap,
+                "Gap Size and Diffraction":             s3w.gen_diffraction_gap_size,
+                "Wavelength and Diffraction":           s3w.gen_diffraction_wavelength_effect,
+                "Explaining Diffraction":               s3w.gen_diffraction_explain,
+                "Wavelength Then Gap Size":             s3w.gen_diffraction_gap_from_wavelength,
+            },
             "Definitions":        s3_waves_definitions,
         },
         "Skills": {

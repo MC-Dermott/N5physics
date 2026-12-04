@@ -456,3 +456,113 @@ def generate_wave_speed_s3(level="S3"):
 def generate_waves_combined_s3(level="S3"):
     return random.choice([gen_speed_from_count_wavelength, gen_speed_from_period_wavelength, gen_wavelength_from_count_speed,
                           gen_wavelength_from_distance_time_frequency, gen_new_wavelength_when_frequency_changes])(level)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Diffraction   (matches the S3 Diffraction worksheet; question types follow the N5 diffraction questions)
+# ═════════════════════════════════════════════════════════════════════════════
+_NO_NEW = "The wavelength, frequency and speed of the waves do not change when they diffract."
+
+
+def gen_diffraction_meaning(level="S3"):
+    text = random.choice(["Which of these describes diffraction?", "What is meant by diffraction?"])
+    return _mc(text, "the spreading out of waves as they pass through a gap or round an obstacle",
+               [("the bending of waves as they go into a different material", "That is **refraction**, not diffraction."),
+                ("the bouncing of waves off a surface", "That is **reflection**."),
+                ("the change in a wave's frequency as it passes a gap", "Diffraction is a spreading out of the waves; the frequency does not change.")],
+               "Diffraction", notes="waves_s3_diffraction")
+
+
+def gen_diffraction_unchanged(level="S3"):
+    qty = random.choice(["wavelength", "frequency", "speed"])
+    ctx = random.choice(["Water waves in a ripple tank pass through a gap in a barrier and diffract.",
+                         "Sea waves pass through a gap in a harbour wall and diffract."])
+    return _mc(f"{ctx}\n\nWhat happens to the {qty} of the waves after the gap?", "It stays the same",
+               [("It gets bigger", f"{_NO_NEW}"), ("It gets smaller", f"{_NO_NEW}")], "Diffraction", notes="waves_s3_diffraction")
+
+
+def gen_diffraction_after_gap(level="S3"):
+    text = ("Water waves travel towards a gap in a barrier. The gap is about the same size as the wavelength of the waves.\n\n"
+            "Which description of the waves after the gap is correct?")
+    return _mc(text, "The waves spread out in curves and the spacing between the wavefronts is unchanged",
+               [("The waves carry straight on through the gap with no spreading", "The waves diffract: they spread out after the gap."),
+                ("The waves spread out and the spacing between the wavefronts gets bigger", "The wavelength does not change, so the spacing stays the same."),
+                ("The waves spread out and the spacing between the wavefronts gets smaller", "The wavelength does not change, so the spacing stays the same.")],
+               "Diffraction", notes="waves_s3_diffraction")
+
+
+def gen_diffraction_gap_size(level="S3"):
+    return _mc("Waves travel towards a gap in a barrier. Which size of gap makes the waves diffract the most?",
+               "a gap about the same size as the wavelength",
+               [("a gap ten times wider than the wavelength", "A much wider gap lets most of the wave through with very little spreading."),
+                ("a gap a hundred times wider than the wavelength", "A very wide gap gives hardly any diffraction."),
+                ("a gap about the same size as the amplitude", "It is the **wavelength** that matters, not the amplitude.")],
+               "Diffraction", notes="waves_s3_diffraction")
+
+
+_PAIRS = [("radio waves", "microwaves", "round a hill"), ("long wave radio signals", "FM radio signals", "round a hill"),
+          ("sound waves", "light waves", "through an open doorway"), ("radio waves", "TV waves", "round a hill"),
+          ("water waves of wavelength 5 m", "water waves of wavelength 0.5 m", "through a gap in a harbour wall"),
+          ("water waves of wavelength 8 cm", "water waves of wavelength 2 cm", "through the same gap in a ripple tank")]
+
+
+def gen_diffraction_wavelength_effect(level="S3"):
+    longer, shorter, where = random.choice(_PAIRS)
+    text = f"{longer[0].upper() + longer[1:]} have a longer wavelength than {shorter}. Which of them diffract more {where}?"
+    return _mc(text, longer[0].upper() + longer[1:],
+               [(shorter[0].upper() + shorter[1:], "A **longer** wavelength diffracts more, not a shorter one."),
+                ("Both diffract the same amount", "The wavelength does matter: a longer wavelength diffracts more.")],
+               "Diffraction", notes="waves_s3_diffraction")
+
+
+_EXPLAIN = [
+    ("A house is in a valley behind a hill. Its radio works well but its TV picture is poor. Radio waves have a longer wavelength than TV waves.\n\nWhich statement best explains this?",
+     "Radio waves diffract more round the hill because they have a longer wavelength",
+     [("Radio waves diffract more round the hill because they have a shorter wavelength", "It is the **longer** wavelength that diffracts more."),
+      ("TV waves diffract more round the hill because they have a longer wavelength", "TV waves have the **shorter** wavelength, so they diffract less."),
+      ("Radio waves travel faster than TV waves so they get round the hill", "Both travel at the speed of light; the difference is diffraction and wavelength.")]),
+    ("You can hear a friend in the next room through an open door but you cannot see them. Sound has a wavelength of about 1 m. Light has a wavelength of about 0.0000005 m.\n\nWhich statement best explains this?",
+     "Sound diffracts through the doorway because its wavelength is about the size of the doorway; light has a much shorter wavelength so hardly diffracts",
+     [("Light diffracts through the doorway because its wavelength is about the size of the doorway", "It is **sound** whose wavelength is about the size of the doorway."),
+      ("Sound travels faster than light so it gets through the doorway", "Light is much faster; the difference is diffraction."),
+      ("Sound is reflected through the doorway but light is not", "The difference is **diffraction**: sound has the longer wavelength.")]),
+    ("A house in a glen is behind a large hill. Long wave radio (wavelength 1500 m) is received clearly but a mobile phone signal (wavelength 0.3 m) is not.\n\nWhich statement best explains this?",
+     "Long wave radio diffracts round the hill much more because it has a much longer wavelength",
+     [("The mobile phone signal diffracts round the hill more because it has a shorter wavelength", "A **longer** wavelength diffracts more."),
+      ("Long wave radio is refracted over the hill because it has a longer wavelength", "The waves are **diffracted** (spread out) round the hill, not refracted."),
+      ("Long wave radio travels faster than the mobile phone signal", "They travel at the same speed; the difference is the wavelength and diffraction.")]),
+]
+
+
+def gen_diffraction_explain(level="S3"):
+    text, correct, wrong = random.choice(_EXPLAIN)
+    return _mc(text, correct, wrong, "Diffraction", notes="waves_s3_diffraction")
+
+
+_RIPPLE = [(10, 0.20), (5, 0.25), (20, 0.40), (4, 0.20), (2, 0.10), (10, 0.30), (5, 0.20), (8, 0.24)]
+
+
+def gen_diffraction_gap_from_wavelength(level="S3"):
+    f, v = random.choice(_RIPPLE)
+    lam_cm = round(v / f * 100, 4)
+    gaps = [lam_cm, lam_cm * 8, lam_cm * 15, lam_cm * 30]
+    random.shuffle(gaps)
+    text = (f"Waves in a ripple tank have a frequency of {_n(f)} Hz and a speed of {_n(v)} m/s. They travel towards a gap in a barrier.\n\n"
+            "Calculate the wavelength of the waves, then decide which gap will make them diffract the most.")
+    options = [f"{_n(g)} cm" for g in gaps]
+    correct = f"{_n(lam_cm)} cm"
+    why = "The waves diffract most when the gap is about the same size as the wavelength."
+    q = PhysicsQuestion(question_text=text, correct_answer=correct, unit="", topic=TOPIC, question_type="Diffraction", level=level,
+                        distractors=[{"value": o, "mistake": f"{why} The wavelength is {_n(lam_cm)} cm ({_n(v)} ÷ {_n(f)} = {_n(v / f)} m).", "working": []}
+                                     for o in options if o != correct],
+                        working=[_lt(r"v = f\lambda"), _lt(rf"{_nl(v)} = {_nl(f)} \times \lambda"),
+                                 _lt(rf"\lambda = \frac{{{_nl(v)}}}{{{_nl(f)}}} = {_nl(v / f)}\ \mathrm{{m}} = {_nl(lam_cm)}\ \mathrm{{cm}}"),
+                                 {"type": "text", "content": f"The gap that is about the same size as the wavelength is {correct}."}],
+                        scaffold=[{"prompt": "What is the wavelength of the waves in cm?", "answer": lam_cm, "unit": "cm"}],
+                        notes=NOTES["waves_s3_diffraction"], metadata={"type": "classification", "options": options})
+    return q
+
+
+def generate_diffraction_s3(level="S3"):
+    return random.choice([gen_diffraction_meaning, gen_diffraction_unchanged, gen_diffraction_after_gap, gen_diffraction_gap_size,
+                          gen_diffraction_wavelength_effect, gen_diffraction_explain, gen_diffraction_gap_from_wavelength])(level)

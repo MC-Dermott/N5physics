@@ -529,6 +529,21 @@ $$f = \\frac{N}{t} \\qquad T = \\frac{1}{f} \\qquad v = \\frac{d}{t} \\qquad v =
 > **Remember:** the speed of a wave in a material stays the same, so if the frequency goes up the wavelength goes down.
 """,
 
+    "waves_s3_diffraction": """
+## Diffraction (S3)
+
+**Diffraction** is the **spreading out of waves** as they pass through a **gap** or go round an **obstacle**.
+
+- After diffraction the **wavelength, frequency and speed** stay the **same**; only the shape of the wavefronts changes (they curve).
+- The waves diffract **most** when the **gap is about the same size as the wavelength**.
+- A **longer wavelength** diffracts **more**: radio waves diffract round hills, light (a tiny wavelength) does not.
+- Sound (wavelength about 1 m) diffracts through a doorway, so you can hear round a corner; light cannot be seen round it.
+
+**Equation (relationships sheet):** $$v = f\\lambda$$ — use it to find the wavelength, then compare it with the gap.
+
+> **Remember:** when you draw diffraction, keep the **spacing between the wavefronts the same** as before the gap.
+""",
+
     "waves_speed": """
 ## Wave Speed — $v = f\\lambda$
 
