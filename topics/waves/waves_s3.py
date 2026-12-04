@@ -566,3 +566,88 @@ def gen_diffraction_gap_from_wavelength(level="S3"):
 def generate_diffraction_s3(level="S3"):
     return random.choice([gen_diffraction_meaning, gen_diffraction_unchanged, gen_diffraction_after_gap, gen_diffraction_gap_size,
                           gen_diffraction_wavelength_effect, gen_diffraction_explain, gen_diffraction_gap_from_wavelength])(level)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Echoes and Reflection   (v = d/t with the DOUBLE distance; matches the S3 Wave Speed and Reflection sheet)
+# ═════════════════════════════════════════════════════════════════════════════
+# (sentence for "sends a pulse / makes a sound ...", reflector, speed, one-way distances) — every t = 2d/v comes out clean
+_ECHO = [
+    ("A ranger claps beside a loch on Harris and hears the echo from a hillside", "hillside", 340, [85, 170, 255, 340, 510, 680, 1020]),
+    ("A pupil shouts towards a cliff at the Butt of Lewis and hears an echo", "cliff", 340, [85, 170, 255, 340, 510, 680, 1020]),
+    ("A ferry sounds its horn and hears the echo from the harbour wall", "harbour wall", 340, [170, 340, 510, 680, 1020]),
+    ("A bat sends out a squeak and hears the echo from an insect", "insect", 340, [8.5, 17, 34]),
+    ("A fishing boat's sonar sends a pulse of sound down to the sea bed and picks up the echo", "sea bed", 1500, [150, 300, 450, 600, 750, 900]),
+    ("A research ship's sonar sends a pulse down to the sea bed and picks up the echo", "sea bed", 1500, [300, 450, 600, 750, 900]),
+]
+_ECHO_SPEED = {340: "Sound travels at 340 m/s in air.", 1500: "Sound travels at 1500 m/s in water."}
+
+
+def _draw_echo():
+    sent, refl, v, ds = random.choice(_ECHO)
+    d = random.choice(ds)
+    t = round(2 * d / v, 4)
+    return sent, refl, v, d, t
+
+
+def gen_echo_distance(level="S3"):
+    sent, refl, v, d, t = _draw_echo()
+    q = f"{sent} {_n(t)} seconds later. {_ECHO_SPEED[v]}\n\nCalculate the distance to the {refl}."
+    total = v * t
+    working = [_lt(r"v = \frac{d}{t}"), _lt(rf"{_n(v)} = \frac{{d}}{{{_n(t)}}}"), _lt(rf"d = {_n(v)} \times {_n(t)} = {_n(total)}\ \mathrm{{m}}\ \text{{(there AND back)}}"),
+               _lt(rf"\text{{distance to the {refl}}} = \frac{{{_n(total)}}}{{2}} = {_n(d)}\ \mathrm{{m}}")]
+    wrong = [(total, "That is the **total** distance there AND back. Divide it by 2."), (total * 2, "You doubled instead of halving. The sound goes there and back, so divide the total distance by 2."),
+             (v / t, "You divided speed by time. Use v = d/t rearranged to d = v × t, then halve it.")]
+    sc = [{"question": "What is the total distance the sound travels (there and back)?", "answer": total, "unit": "m"},
+          {"question": f"What is the distance to the {refl}?", "answer": d, "unit": "m"}]
+    return _numeric(q, d, wrong, "m", working, "Echoes", scaffold=sc, notes="waves_s3_echoes")
+
+
+def gen_echo_speed(level="S3"):
+    sent, refl, v, d, t = _draw_echo()
+    q = (f"A pulse of sound reflects from a {refl} {_n(d)} m away and the echo is heard {_n(t)} seconds after the pulse is sent.\n\n"
+         f"Calculate the speed of the sound.")
+    total = 2 * d
+    working = [{"type": "text", "content": f"The pulse travels there AND back: 2 × {_n(d)} = {_n(total)} m"}, _lt(r"v = \frac{d}{t}"),
+               _lt(rf"v = \frac{{{_n(total)}}}{{{_n(t)}}} = {_n(v)}\ \mathrm{{m/s}}")]
+    wrong = [(d / t, "You used the distance to the object only. The sound travels there AND back, so use 2 × the distance."), (total * t, "You multiplied. v = d ÷ t."),
+             (4 * d / t, "You doubled twice. Double the distance once (there and back).")]
+    sc = [{"question": "What is the total distance the sound travels (there and back)?", "answer": total, "unit": "m"},
+          {"question": "What is the speed of the sound?", "answer": v, "unit": "m/s"}]
+    return _numeric(q, v, wrong, "m/s", working, "Echoes", scaffold=sc, notes="waves_s3_echoes")
+
+
+def gen_echo_time(level="S3"):
+    sent, refl, v, d, t = _draw_echo()
+    q = (f"Sound travels at {_n(v)} m/s. A pulse of sound is sent towards a {refl} {_n(d)} m away.\n\n"
+         f"Calculate the time before the echo is heard.")
+    total = 2 * d
+    working = [{"type": "text", "content": f"The pulse travels there AND back: 2 × {_n(d)} = {_n(total)} m"}, _lt(r"v = \frac{d}{t}"),
+               _lt(rf"{_n(v)} = \frac{{{_n(total)}}}{{t}}"), _lt(rf"t = \frac{{{_n(total)}}}{{{_n(v)}}} = {_n(t)}\ \mathrm{{s}}")]
+    wrong = [(d / v, "You used the distance to the object only. The sound travels there AND back, so use 2 × the distance."), (v / total, "You divided speed by distance. t = d ÷ v."),
+             (4 * d / v, "You doubled twice. Double the distance once (there and back).")]
+    sc = [{"question": "What is the total distance the sound travels (there and back)?", "answer": total, "unit": "m"},
+          {"question": "How long is it before the echo is heard?", "answer": t, "unit": "s"}]
+    return _numeric(q, t, wrong, "s", working, "Echoes", scaffold=sc, notes="waves_s3_echoes")
+
+
+_ECHO_MC = [
+    ("Sound from a ship's sonar goes down to the sea bed and the echo comes back. The distance used in v = d/t is…", "twice the depth of the water",
+     [("the depth of the water", "The sound travels down AND back, so the distance is double the depth."), ("half the depth of the water", "The distance is **double** the depth, not half."),
+      ("the speed of sound multiplied by the depth", "v = d/t uses the distance the sound travels: there and back.")]),
+    ("A pupil finds the distance to a cliff using an echo. The calculation d = v × t gives 680 m. What must the pupil do next?", "divide 680 m by 2, because the sound went to the cliff and back",
+     [("multiply 680 m by 2, because the sound went to the cliff and back", "The total distance is already there AND back; halve it."), ("do nothing: 680 m is the distance to the cliff", "680 m is the total distance there and back."),
+      ("divide 680 m by the speed of sound", "That gives a time, not a distance.")]),
+    ("A pulse of sound travels to a wall and its echo returns. Which sentence is correct?", "The total distance travelled is twice the distance to the wall",
+     [("The total distance travelled is the same as the distance to the wall", "The sound goes there and then comes back."), ("The total distance travelled is half the distance to the wall", "The sound goes there and comes back, so it is double."),
+      ("The sound travels faster on the way back", "The speed does not change.")]),
+]
+
+
+def gen_echo_concept(level="S3"):
+    text, correct, wrong = random.choice(_ECHO_MC)
+    return _mc(text, correct, wrong, "Echoes", notes="waves_s3_echoes")
+
+
+def generate_echoes_s3(level="S3"):
+    return random.choice([gen_echo_distance, gen_echo_speed, gen_echo_time, gen_echo_concept])(level)

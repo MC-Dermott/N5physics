@@ -25,10 +25,17 @@ DEFINITIONS = {
     "hertz (Hz)": _d("Describing waves", "The unit of frequency: one wave per second.", ["frequency"]),
     "diffraction": _d("Describing waves", "The spreading out of waves as they pass through a gap or round an obstacle.", ["refraction"],
                       [("The bending of waves as they enter a different material.", "That is **refraction**; diffraction is the spreading out of waves at a gap or obstacle.")]),
+    "echo": _d("Describing waves", "A wave that has been reflected from a surface and returns to its source.", ["diffraction"]),
+    "reflection": _d("Describing waves", "The bouncing of a wave off a surface.", ["diffraction"],
+                     [("The bending of waves as they enter a different material.", "That is **refraction**; reflection is the bouncing of waves off a surface.")]),
     "crest": _d("Parts of a wave", "The highest point of a transverse wave.", ["trough"]),
     "trough": _d("Parts of a wave", "The lowest point of a transverse wave.", ["crest"]),
 }
 STATEMENTS = [
+    ("echo", "The total distance travelled by a sound that makes an echo is twice the distance to the reflecting surface.", True, "The sound goes there and comes back."),
+    ("echo", "The total distance travelled by a sound that makes an echo is equal to the distance to the reflecting surface.", False, "The sound goes there **and back**, so the total distance is **double**."),
+    ("echo2", "To find the distance to a cliff from an echo, work out v × t and then divide by 2.", True, "v × t is the distance there and back."),
+    ("echo2", "To find the distance to a cliff from an echo, work out v × t and then multiply by 2.", False, "v × t is already the total there and back: divide by 2."),
     ("diff", "Diffraction is the spreading out of waves as they pass through a gap or round an obstacle.", True, "Waves spread out into the space behind the gap or obstacle."),
     ("diff", "Diffraction is the bending of waves as they enter a different material.", False, "That is **refraction**."),
     ("diffwl", "A longer wavelength diffracts more than a shorter wavelength.", True, "Radio waves diffract round hills more than microwaves."),

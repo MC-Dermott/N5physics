@@ -544,6 +544,21 @@ $$f = \\frac{N}{t} \\qquad T = \\frac{1}{f} \\qquad v = \\frac{d}{t} \\qquad v =
 > **Remember:** when you draw diffraction, keep the **spacing between the wavefronts the same** as before the gap.
 """,
 
+    "waves_s3_echoes": """
+## Wave Speed and Reflection — echoes (S3)
+
+When a wave is **reflected** (an echo, sonar) it travels **to** the object **and back**. The distance used in $v = \\frac{d}{t}$ is the **total distance** = **2 × the distance to the object**.
+
+| Finding… | Method |
+|---|---|
+| **distance to the object** | find the total distance with $d = v \\times t$, then **divide by 2** |
+| **speed** or **time** | **double** the distance to the object first, then use $v = \\frac{d}{t}$ |
+
+**Speeds:** sound in air 340 m/s, sound in water 1500 m/s.
+
+> **Remember:** the sound goes there **and** back. A calculated 680 m for an echo is the *total* distance: the object is 340 m away.
+""",
+
     "waves_speed": """
 ## Wave Speed — $v = f\\lambda$
 

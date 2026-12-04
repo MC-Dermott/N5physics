@@ -355,6 +355,12 @@ QUAL_REGISTRY = {
                 "Wavelength from Distance, Time and Frequency":    s3w.gen_wavelength_from_distance_time_frequency,
                 "New Wavelength When Frequency Changes":           s3w.gen_new_wavelength_when_frequency_changes,
             },
+            "Echoes": {
+                "Distance to the Reflecting Object":    s3w.gen_echo_distance,
+                "Speed from an Echo":                   s3w.gen_echo_speed,
+                "Time Before the Echo Returns":         s3w.gen_echo_time,
+                "The Double Distance Idea":             s3w.gen_echo_concept,
+            },
             "Diffraction": {
                 "What Diffraction Is":                  s3w.gen_diffraction_meaning,
                 "What Stays the Same":                  s3w.gen_diffraction_unchanged,
