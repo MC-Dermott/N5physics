@@ -1117,6 +1117,29 @@ def make_multi_test_generator(qualification, topic, question_types):
     return generate
 
 
+def get_mixed_topics(qualification, unit):
+    """Topics that Mixed Practice draws on: all of the unit's except its exam-style scenarios."""
+    return [t for t in get_question_types(qualification, unit) if t != EXAM_STYLE]
+
+
+def make_mixed_practice_generator(qualification, unit, topics):
+    """Returns () -> (topic, question). Every topic comes up once (in random order) before any repeats,
+    and the same topic is never dealt twice in a row."""
+    generators = {t: make_test_generator(qualification, unit, t) for t in topics}
+    deck, last = [], None
+
+    def generate():
+        nonlocal last
+        if not deck:
+            deck.extend(random.sample(list(generators), len(generators)))
+            if len(deck) > 1 and deck[-1] == last:
+                deck[0], deck[-1] = deck[-1], deck[0]
+        last = deck.pop()
+        return last, generators[last]()
+
+    return generate
+
+
 def has_unit_assessment(qualification, unit):
     return EXAM_STYLE in _entries(qualification, unit)
 

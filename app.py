@@ -12,6 +12,7 @@ from core.engine.units import current_unit
 from core.ui.auth_ui import render_auth, render_change_password
 from core.auth.auth import login_as_admin
 from core.ui.practice_ui import render_practice
+from core.ui.mixed_practice_ui import render_mixed_practice, MIXED_PRACTICE
 from core.ui.test_ui import render_test
 from core.ui.assessment_ui import render_assessment
 from core.ui.unit_assessment_ui import render_unit_assessment, UNIT_ASSESSMENT
@@ -253,13 +254,13 @@ st.divider()
 # ── Mode, topic, question type ────────────────────────────────────────────────
 
 if qualification == "National 4":
-    mode_options = ["Practice", "Test", "Practice Assessment"]
+    mode_options = ["Practice", MIXED_PRACTICE, "Test", "Practice Assessment"]
 elif qualification in ("National 5", "Higher"):
-    mode_options = ["Practice", "Test", UNIT_ASSESSMENT, "Past Paper Questions", "Past Paper Quiz"]
+    mode_options = ["Practice", MIXED_PRACTICE, "Test", UNIT_ASSESSMENT, "Past Paper Questions", "Past Paper Quiz"]
 elif qualification == "Advanced Higher":
-    mode_options = ["Practice", "Test", UNIT_ASSESSMENT, "Past Paper Questions"]     # AH papers have no multiple choice
+    mode_options = ["Practice", MIXED_PRACTICE, "Test", UNIT_ASSESSMENT, "Past Paper Questions"]     # AH papers have no multiple choice
 else:
-    mode_options = ["Practice", "Test", "Past Paper Questions"]
+    mode_options = ["Practice", MIXED_PRACTICE, "Test", "Past Paper Questions"]
 
 goto = st.session_state.pop("revision_goto", None)      # set by the Revision Guide's "Practise" buttons
 if goto:      # a guide made before a unit was split still has the old unit name
@@ -339,6 +340,13 @@ if mode == "Past Paper Quiz":
 if mode == UNIT_ASSESSMENT:
     st.divider()
     render_unit_assessment(topic, qualification, user_id=user_id)
+    st.stop()
+
+# ── Mixed Practice (unit-level, every level) ──────────────────────────────────
+
+if mode == MIXED_PRACTICE:
+    st.divider()
+    render_mixed_practice(topic, qualification, user_id=user_id)
     st.stop()
 
 # ── Question type selection ───────────────────────────────────────────────────

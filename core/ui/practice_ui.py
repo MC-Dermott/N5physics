@@ -240,16 +240,28 @@ def _generated_example(quiz, generate_fn, question):
     return example
 
 
+def clear_question_state():
+    """Forget the answers and results of the question that was on screen."""
+    for key in list(st.session_state.keys()):
+        if key.startswith(("sub_", "result_", "ans_", "scaf_")):
+            del st.session_state[key]
+
+
+def render_question(question, user_id, qualification):
+    """One question with its answer boxes and feedback, single or multi-part."""
+    if question.is_scenario:
+        _render_scenario(question, user_id, qualification)
+    else:
+        _render_single(question, user_id, qualification)
+
+
 def render_practice(topic, question_type, qualification, generate_fn, user_id=None, example=None):
     quiz = st.session_state.quiz
 
     if st.button("Generate Question", type="primary"):
         q = generate_fn()
         quiz["current_question"] = q
-        # clear any previous submission state for this slot
-        for key in list(st.session_state.keys()):
-            if key.startswith("sub_") or key.startswith("result_") or key.startswith("ans_") or key.startswith("scaf_"):
-                del st.session_state[key]
+        clear_question_state()
         st.rerun()
 
     question = quiz.get("current_question")
@@ -263,7 +275,4 @@ def render_practice(topic, question_type, qualification, generate_fn, user_id=No
         st.caption("Press **Generate Question** to begin.")
         return
 
-    if question.is_scenario:
-        _render_scenario(question, user_id, qualification)
-    else:
-        _render_single(question, user_id, qualification)
+    render_question(question, user_id, qualification)
