@@ -272,13 +272,13 @@ def orienteering(level="N5"):
         working=[rf"d = {e} + {n} = {e + n}\ \text{{m}}"])
     ex.on("Distance and Displacement").num("Calculate the size of the runner's displacement.", s, "m",
         wrong=[(e + n, "Displacement is the straight line from start to finish — use Pythagoras."), (abs(e - n), "Use Pythagoras.")],
-        working=[rf"s = \sqrt{{{e}^2 + {n}^2}} = {ltx(s)}\ \text{{m}}"])
+        working=[r"s^2 = a^2 + b^2", rf"s = \sqrt{{{e}^2 + {n}^2}} = {ltx(s)}\ \text{{m}}"])
     ex.on("Distance and Displacement").num("Calculate the direction of the displacement as a bearing (in degrees).", brg, "",
         wrong=[(90 - brg, "Bearings are measured clockwise from NORTH.")],
-        working=[rf"\tan\theta = \frac{{{e}}}{{{n}}}", rf"\theta = {brg:.1f}^\circ", T(f"Bearing {_bearing_text(brg)}")])
+        working=[r"\tan\theta = \frac{\text{opposite}}{\text{adjacent}}", rf"\tan\theta = \frac{{{e}}}{{{n}}}", rf"\theta = {brg:.1f}^\circ", T(f"Bearing {_bearing_text(brg)}")])
     ex.on("Speed and Velocity").num("Calculate the runner's average speed.", (e + n) / t, "m/s",
         wrong=[(s / t, "Average SPEED uses the total distance."), ((e / t1 + n / t2) / 2, "Use total distance ÷ total time.")],
-        working=[rf"\bar{{v}} = \frac{{{e + n}}}{{{t}}} = {ltx((e + n) / t)}\ \text{{m/s}}"])
+        working=[r"d = \bar{v}t", rf"\bar{{v}} = \frac{{{e + n}}}{{{t}}} = {ltx((e + n) / t)}\ \text{{m/s}}"])
     ex.on("Speed and Velocity").num("Calculate the size of the runner's average velocity.", sig(s) / t, "m/s",
         wrong=[((e + n) / t, "Average VELOCITY uses the displacement.")],
         working=[rf"\bar{{v}} = \frac{{s}}{{t}} = \frac{{{ltx(s)}}}{{{t}}} = {ltx(sig(s) / t)}\ \text{{m/s}}"])
@@ -298,20 +298,20 @@ def supply_drop(level="N5"):
     brg = _bearing(vw, vp)
     ex.on("Speed and Velocity").num("Calculate the size of the aircraft's resultant velocity.", R, "m/s",
         wrong=[(vp + vw, "The velocities are at right angles — use Pythagoras."), (vp - vw, "Use Pythagoras.")],
-        working=[rf"v = \sqrt{{{vp}^2 + {vw}^2}} = {ltx(R)}\ \text{{m/s}}"])
+        working=[r"v^2 = a^2 + b^2", rf"v = \sqrt{{{vp}^2 + {vw}^2}} = {ltx(R)}\ \text{{m/s}}"])
     ex.on("Vectors and Scalars").num("Calculate the direction of the resultant velocity as a bearing (in degrees).", brg, "",
         wrong=[(90 - brg, "Measure the bearing clockwise from north.")],
-        working=[rf"\tan\theta = \frac{{{vw}}}{{{vp}}}", rf"\theta = {brg:.1f}^\circ", T(f"Bearing {_bearing_text(brg)}")])
+        working=[r"\tan\theta = \frac{\text{opposite}}{\text{adjacent}}", rf"\tan\theta = \frac{{{vw}}}{{{vp}}}", rf"\theta = {brg:.1f}^\circ", T(f"Bearing {_bearing_text(brg)}")])
     t = pick(3.0, 4.0, 5.0, 6.0)
     vv = G * t
     ex.on("Projectile Motion").num(f"A package is dropped and takes {t:g} s to reach the ground. Calculate its vertical velocity just "
         f"before it lands (ignore air resistance).", vv, "m/s",
         wrong=[(G / t, "v = u + at."), (R, "The vertical velocity starts at zero.")],
-        working=[rf"v_v = 0 + 9.8 \times {t:g} = {ltx(vv)}\ \text{{m/s}}"])
+        working=[r"v = u + at", rf"v_v = 0 + 9.8 \times {t:g} = {ltx(vv)}\ \text{{m/s}}"])
     h = 0.5 * vv * t
     ex.on("Projectile Motion").num("Calculate the height from which the package was dropped.", h, "m",
         wrong=[(vv * t, "The vertical v–t graph is a triangle: area = ½ × t × v.")],
-        working=[rf"h = \tfrac{{1}}{{2}} \times {t:g} \times {ltx(vv)} = {ltx(h)}\ \text{{m}}"])
+        working=[r"s = \text{area under the } v\text{-}t \text{ graph}", rf"h = \tfrac{{1}}{{2}} \times {t:g} \times {ltx(vv)} = {ltx(h)}\ \text{{m}}"])
     ex.on("Projectile Motion").choice("Ignoring air resistance, where is the aircraft when the package lands?",
         "Directly above the package — they have the same horizontal velocity.",
         [("Behind the package.", "The package doesn't speed up horizontally."),
@@ -335,7 +335,7 @@ def trolley(level="N5"):
         working=[rf"v = \frac{{d}}{{t}} = \frac{{{L / 100:g}}}{{{t1:g}}} = {ltx(v1)}\ \text{{m/s}}"])
     ex.on("Speed, Distance & Time").num("Calculate the instantaneous speed of the trolley at light gate 2.", v2, "m/s",
         wrong=[(L / t2, "Convert the card length to metres.")],
-        working=[rf"v = \frac{{{L / 100:g}}}{{{t2:g}}} = {ltx(v2)}\ \text{{m/s}}"])
+        working=[r"d = vt", rf"v = \frac{{{L / 100:g}}}{{{t2:g}}} = {ltx(v2)}\ \text{{m/s}}"])
     a = (sig(v2) - sig(v1)) / dt
     ex.on("Acceleration").num("Calculate the acceleration of the trolley.", a, "m/s²",
         wrong=[(sig(v2) / dt, "Use the CHANGE in speed."), ((sig(v2) - sig(v1)) / (t1 + t2), f"Use the time BETWEEN the gates ({dt:g} s).")],
@@ -348,7 +348,7 @@ def trolley(level="N5"):
     ex.on("Energy").num("Calculate the kinetic energy gained by the trolley between the gates.", dEk, "J",
         wrong=[(0.5 * m * (sig(v2) - sig(v1)) ** 2, "Find each Ek, then subtract — don't square the change in speed."),
                (0.5 * m * sig(v2) ** 2, "Subtract the Ek at gate 1.")],
-        working=[rf"E_{{k1}} = \tfrac{{1}}{{2}} \times {m:g} \times {ltx(v1)}^2", rf"E_{{k2}} = \tfrac{{1}}{{2}} \times {m:g} \times {ltx(v2)}^2",
+        working=[r"E_k = \tfrac{1}{2}mv^2", rf"E_{{k1}} = \tfrac{{1}}{{2}} \times {m:g} \times {ltx(v1)}^2", rf"E_{{k2}} = \tfrac{{1}}{{2}} \times {m:g} \times {ltx(v2)}^2",
                  rf"\Delta E_k = {ltx(dEk)}\ \text{{J}}"])
     ex.on("Acceleration").choice("Why are light gates used rather than a stopwatch?",
         "The times are very short; light gates remove human reaction time, so they are more accurate.",

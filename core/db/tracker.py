@@ -1,17 +1,27 @@
 from core.db.client import get_supabase
 
 
-def save_practice_attempt(user_id: str, qualification: str, topic: str, question_type: str, correct: bool):
-    try:
-        get_supabase().table("question_attempts").insert({
-            "user_id": user_id,
-            "qualification": qualification,
-            "topic": topic,
-            "question_type": question_type,
-            "correct": correct,
-        }).execute()
-    except Exception:
-        pass  # Don't break the app if tracking fails
+def _insert_attempt(table: str, row: dict, marks, out_of):
+    """marks / out_of are sent for self-marked questions. If the database hasn't had the marks migration
+    (2026-12-08) the attempt is still saved without them."""
+    extra = {"marks_awarded": marks, "marks_available": out_of} if out_of else {}
+    for data in ([{**row, **extra}, row] if extra else [row]):
+        try:
+            get_supabase().table(table).insert(data).execute()
+            return
+        except Exception:
+            pass  # Don't break the app if tracking fails
+
+
+def save_practice_attempt(user_id: str, qualification: str, topic: str, question_type: str, correct: bool,
+                          marks: int | None = None, out_of: int | None = None):
+    _insert_attempt("question_attempts", {
+        "user_id": user_id,
+        "qualification": qualification,
+        "topic": topic,
+        "question_type": question_type,
+        "correct": correct,
+    }, marks, out_of)
 
 
 def save_test_result(user_id: str, qualification: str, topic: str, question_type: str, score: int, total: int,
@@ -39,16 +49,26 @@ def save_test_result(user_id: str, qualification: str, topic: str, question_type
         return False  # Don't break the app if tracking fails
 
 
+def save_test_feedback(user_id: str, qualification: str, feedback: list):
+    """Every question of a finished test, with the mistake made or the marks a pupil gave themselves."""
+    from utils.scoring import item_marks
+    from utils.written import is_written
+
+    for result_type, distractor, q in feedback:
+        mistake = distractor.get("mistake") if result_type == "distractor" and distractor else None
+        marks, out_of = item_marks(result_type, distractor, q) if is_written(q) else (None, None)
+        save_test_question_attempt(user_id, qualification, q.topic, q.question_type,
+                                   result_type == "correct", mistake, marks=marks, out_of=out_of)
+
+
 def save_test_question_attempt(user_id: str, qualification: str, topic: str,
-                                question_type: str, correct: bool, mistake: str | None = None):
-    try:
-        get_supabase().table("test_question_attempts").insert({
-            "user_id": user_id,
-            "qualification": qualification,
-            "topic": topic,
-            "question_type": question_type,
-            "correct": correct,
-            "mistake": mistake,
-        }).execute()
-    except Exception:
-        pass
+                                question_type: str, correct: bool, mistake: str | None = None,
+                                marks: int | None = None, out_of: int | None = None):
+    _insert_attempt("test_question_attempts", {
+        "user_id": user_id,
+        "qualification": qualification,
+        "topic": topic,
+        "question_type": question_type,
+        "correct": correct,
+        "mistake": mistake,
+    }, marks, out_of)

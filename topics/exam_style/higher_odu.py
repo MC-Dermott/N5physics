@@ -146,7 +146,7 @@ def skier(level="Higher"):
     a = (sig(Wp) - f) / m
     ex.on("Components of Vectors").num(f"The frictional force on the skier is {fmt(f)} N. Calculate her acceleration down the slope.", a, "m/s²",
         wrong=[(sig(Wp) / m, "Subtract the friction first."), ((sig(Wp) + f) / m, "Friction acts UP the slope.")],
-        working=[rf"a = \frac{{{ltx(Wp)} - {fmt(f)}}}{{{m}}} = {ltx(a)}\ \text{{m/s}}^2"])
+        working=[r"F = ma", rf"a = \frac{{{ltx(Wp)} - {fmt(f)}}}{{{m}}} = {ltx(a)}\ \text{{m/s}}^2"])
     s = pick(40, 50, 60, 80)
     v = math.sqrt(2 * sig(a) * s)
     ex.on("Equations of Motion").num(f"She starts from rest. Calculate her speed after sliding {s} m down the slope.", v, "m/s",
@@ -172,7 +172,7 @@ def lift_journey(level="Higher"):
     a = v / t1
     ex.on("Graphs of Motion").num("Use the graph to calculate the acceleration of the lift in the first stage.", a, "m/s²",
         wrong=[(t1 / v, "Gradient = Δv ÷ Δt."), (v * t1, "The gradient, not the area.")],
-        working=[rf"a = \frac{{{v:g} - 0}}{{{t1:g}}} = {ltx(a)}\ \text{{m/s}}^2"])
+        working=[r"v = u + at", rf"a = \frac{{{v:g} - 0}}{{{t1:g}}} = {ltx(a)}\ \text{{m/s}}^2"])
     ex.on("Effective Weight").num(f"A passenger of mass {m} kg stands on scales in the lift. Calculate the reading on the scales during the first stage.",
         m * (G + sig(a)), "N",
         wrong=[(m * (G - sig(a)), "Accelerating UP: R = m(g + a)."), (m * G, "The lift is accelerating, so R ≠ mg.")],
@@ -214,7 +214,7 @@ def trolley_collision(level="Higher"):
     s = -sig(v) ** 2 / (2 * a)
     ex.on("Equations of Motion").num(f"Friction then decelerates the trolleys at {-a:g} m/s². Calculate how far they travel before stopping.", s, "m",
         wrong=[(sig(v) ** 2 / -a, "v² = u² + 2as — include the 2."), (sig(v) / -a, "Use v² = u² + 2as.")],
-        working=[rf"0 = {ltx(v)}^2 + 2({a:g})s", rf"s = {ltx(s)}\ \text{{m}}"])
+        working=[r"v^2 = u^2 + 2as", rf"0 = {ltx(v)}^2 + 2({a:g})s", rf"s = {ltx(s)}\ \text{{m}}"])
     return ex.build("Two trolleys collide on a level track.")
 
 
@@ -223,10 +223,10 @@ def thrown_ball(level="Higher"):
     u, m = pick(9.8, 14.7, 19.6), pick(0.15, 0.2, 0.4)
     ex.on("Equations of Motion").num(f"A ball is thrown vertically upwards at {u:g} m/s. Calculate the maximum height it reaches.", u ** 2 / (2 * G), "m",
         wrong=[(u ** 2 / G, "Include the 2: v² = u² + 2as."), (u / G, "Use v² = u² + 2as with v = 0.")],
-        working=[rf"0 = {u:g}^2 + 2(-9.8)s", rf"s = {ltx(u ** 2 / (2 * G))}\ \text{{m}}"])
+        working=[r"v^2 = u^2 + 2as", rf"0 = {u:g}^2 + 2(-9.8)s", rf"s = {ltx(u ** 2 / (2 * G))}\ \text{{m}}"])
     ex.on("Equations of Motion").num("Calculate the time for the ball to return to the thrower's hand.", 2 * u / G, "s",
         wrong=[(u / G, "That's the time to the TOP — double it."), (u * G, "Use v = u + at.")],
-        working=[rf"-{u:g} = {u:g} + (-9.8)t", rf"t = {ltx(2 * u / G)}\ \text{{s}}"])
+        working=[r"v = u + at", rf"-{u:g} = {u:g} + (-9.8)t", rf"t = {ltx(2 * u / G)}\ \text{{s}}"])
     ex.on("Graphs of Motion").choice("Which describes the velocity–time graph for the flight (upwards positive)?",
         "A straight line with a constant negative gradient, crossing the time axis at the top of the flight.",
         [("A horizontal line, because the acceleration is constant.", "That's the ACCELERATION–time graph."),
@@ -280,7 +280,7 @@ def mars_drop(level="Higher"):
     F = G_N * M * m / R ** 2
     ex.on("Gravitation").num(f"Calculate the gravitational force on a {m} kg lander at the surface of Mars.", F, "N",
         wrong=[(G_N * M * m / R, "Square the radius."), (m * G, "Use F = GMm/r² for Mars.")],
-        working=[rf"F = \frac{{6.67\times10^{{-11}} \times 6.4\times10^{{23}} \times {m}}}{{(3.4\times10^6)^2}} = {ltx(F)}\ \text{{N}}"])
+        working=[r"F = \frac{Gm_1m_2}{r^2}", rf"F = \frac{{6.67\times10^{{-11}} \times 6.4\times10^{{23}} \times {m}}}{{(3.4\times10^6)^2}} = {ltx(F)}\ \text{{N}}"])
     g = sig(F) / m
     ex.on("Gravitation").num("Calculate the gravitational field strength at the surface of Mars.", g, "N/kg",
         wrong=[(sig(F) * m, "g = F ÷ m.")], working=[rf"g = \frac{{F}}{{m}} = {ltx(g)}\ \text{{N/kg}}"])
@@ -315,7 +315,7 @@ def star_journey(level="Higher"):
                  rf"t_{{crew}} = {ltx(t_e)} \times \sqrt{{1 - {frac:g}^2}} = {ltx(sig(t_e) * k)}\ \text{{years}}"])
     ex.on("Special Relativity").num("Calculate the distance to the star as measured by the crew, in light-years.", d_ly * k, "",
         wrong=[(d_ly / k, "Lengths CONTRACT for the moving observer: l' = l√(1 − v²/c²).")],
-        working=[rf"l' = {d_ly:g}\sqrt{{1 - {frac:g}^2}} = {ltx(d_ly * k)}\ \text{{ly}}"])
+        working=[r"l' = l\sqrt{1 - \left(\frac{v}{c}\right)^2}", rf"l' = {d_ly:g}\sqrt{{1 - {frac:g}^2}} = {ltx(d_ly * k)}\ \text{{ly}}"])
     ex.on("The Expanding Universe").choice("The ship sends a radio signal back to Earth while moving away. How does the received frequency compare with the transmitted frequency?",
         "It is lower — the source is moving away (Doppler effect).",
         [("It is higher — the source is moving away.", "Moving away → longer wavelength → lower frequency."),
@@ -334,7 +334,7 @@ def space_telescope(level="Higher"):
     F = G_N * M_EARTH * m / sig(r) ** 2
     ex.on("Gravitation").num(f"The telescope ({m} kg) orbits {h_km} km above the Earth's surface. Calculate the gravitational force on it.", F, "N",
         wrong=[(G_N * M_EARTH * m / (h_km * 1000) ** 2, "r is from Earth's CENTRE: add the radius."), (G_N * M_EARTH * m / sig(r), "Square r.")],
-        working=[rf"r = 6.4\times10^6 + {h_km}\times10^3 = {ltx(r)}\ \text{{m}}",
+        working=[r"F = \frac{Gm_1m_2}{r^2}", rf"r = 6.4\times10^6 + {h_km}\times10^3 = {ltx(r)}\ \text{{m}}",
                  rf"F = \frac{{6.67\times10^{{-11}} \times 6.0\times10^{{24}} \times {m}}}{{({ltx(r)})^2}} = {ltx(F)}\ \text{{N}}"])
     lam_r = pick(656, 486)
     z = pick(0.010, 0.015, 0.020, 0.025)
@@ -342,7 +342,7 @@ def space_telescope(level="Higher"):
     zc = (lam_o - lam_r) / lam_r
     ex.on("The Expanding Universe").num(f"A hydrogen line of rest wavelength {lam_r} nm is observed at {lam_o:g} nm in a galaxy's spectrum. Calculate the redshift.",
         zc, "", wrong=[((lam_o - lam_r) / lam_o, "Divide by the REST wavelength."), (lam_o / lam_r, "z = Δλ ÷ λ_rest.")],
-        working=[rf"z = \frac{{{lam_o:g} - {lam_r}}}{{{lam_r}}} = {ltx(zc)}"])
+        working=[r"z = \frac{\lambda_{observed} - \lambda_{rest}}{\lambda_{rest}}", rf"z = \frac{{{lam_o:g} - {lam_r}}}{{{lam_r}}} = {ltx(zc)}"])
     v = sig(zc) * C
     ex.on("The Expanding Universe").num("Calculate the recessional velocity of the galaxy.", v, "m/s",
         wrong=[(sig(zc) / C, "v = zc.")], working=[rf"v = zc = {ltx(zc)} \times 3.00\times10^8 = {ltx(v)}\ \text{{m/s}}"])
@@ -411,7 +411,7 @@ def onto_a_platform(level="Higher"):
            working=[rf"u_h = u\cos\theta = {u} \cos {th}^\circ = {ltx(uh)}\ \text{{m/s}}"])
     ex.num(f"Calculate the maximum height reached by the {what}.", Hmax, "m",
            wrong=[(uv ** 2 / G, "v² = u² + 2as: include the 2."), (u ** 2 / (2 * G), "Use the VERTICAL component, u sin θ.")],
-           working=[rf"u_v = {u}\sin {th}^\circ = {ltx(uv)}\ \text{{m/s}}", rf"0 = {ltx(uv)}^2 + 2(-9.8)s \Rightarrow s = {ltx(Hmax)}\ \text{{m}}"],
+           working=[r"v^2 = u^2 + 2as", rf"u_v = {u}\sin {th}^\circ = {ltx(uv)}\ \text{{m/s}}", rf"0 = {ltx(uv)}^2 + 2(-9.8)s \Rightarrow s = {ltx(Hmax)}\ \text{{m}}"],
            scaffold=[("Vertical component of the initial velocity, in m/s?", uv, "m/s")])
     t1 = uv / G
     drop = Hmax - h

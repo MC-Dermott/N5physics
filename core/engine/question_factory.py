@@ -1,6 +1,8 @@
 import functools
 import random
 
+from utils.written import as_written
+
 from topics.dynamics.speed_distance_time   import generate_sdt
 from topics.dynamics.acceleration          import generate_acceleration
 from topics.dynamics.acceleration_s3       import (
@@ -1234,3 +1236,26 @@ def generate_exam_question(qualification, unit, topic):
 def generate_mixed_assignment(items):
     """One exam-style question per item ({qualification, topic (the unit), question_type (the topic)})."""
     return [generate_exam_question(i["qualification"], i["topic"], i["question_type"]) for i in items]
+
+
+# ── Explain questions are written answers, marked by the pupil ───────────────
+def _written(fn, sub_type):
+    def generate(*args, **kwargs):
+        return as_written(fn(*args, **kwargs), sub_type)
+
+    return generate
+
+
+def _make_explain_questions_written():
+    for units in QUAL_REGISTRY.values():
+        for entries in units.values():
+            for name, entry in list(entries.items()):
+                if name == "Definitions":
+                    continue
+                if isinstance(entry, dict):
+                    entries[name] = {sub: _written(fn, sub) for sub, fn in entry.items()}
+                else:
+                    entries[name] = _written(entry, name)
+
+
+_make_explain_questions_written()

@@ -4,6 +4,7 @@ import streamlit as st
 
 from utils.answer_format import format_answer
 from utils.diagrams import diagram_markdown as question_diagram_markdown
+from utils.marking import mark_working
 from utils.notes import format_math, split_equations
 from utils.vector_diagram import diagram_markdown
 
@@ -95,8 +96,21 @@ def render_diagram(question):
         st.markdown(question_diagram_markdown(svg))
 
 
-def render_working(working):
-    """Render a list of {type, content} working steps."""
+def is_calculation(question):
+    return question.metadata.get("type") not in ("classification", "graph_mcq", "explain", "written")
+
+
+def render_working(working, marks=False):
+    """Render a list of {type, content} working steps; marks=True shows where each mark is earned."""
+    marked = mark_working(working) if marks else None
+    if marked:
+        st.markdown(f"**{sum(m for _, m, _ in marked)} marks** — the number in brackets shows where each is earned.")
+        for step, mark, label in marked:
+            if mark:
+                st.latex(step["content"] + rf"\qquad \textbf{{({mark})}}\ \textsf{{{label}}}")
+            else:
+                render_working([step])
+        return
     for step in working:
         if step["type"] == "latex":
             # One equation per line: split "A \Rightarrow B" / "A \qquad B" steps.
@@ -133,8 +147,8 @@ def render_feedback(result, distractor, question, show_working=True):
         working = (distractor or {}).get("working") or question.working
         if working:
             with st.expander("📖 Worked Solution"):
-                render_working(working)
+                render_working(working, marks=is_calculation(question))
     elif show_working:
         if question.working:
             with st.expander("📖 Worked Solution"):
-                render_working(question.working)
+                render_working(question.working, marks=is_calculation(question))

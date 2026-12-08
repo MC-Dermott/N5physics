@@ -107,7 +107,7 @@ def fusion_reactor(level="Higher"):
     dm = (mD + mT) - (mHe + mn)
     ex.on("Nuclear Reactions").num("Calculate the decrease in mass in one fusion reaction.", dm, "kg",
         wrong=[(mD + mT - mHe, "Include the neutron in the mass after.")],
-        working=[rf"\Delta m = (3.3436 + 5.0083)\times10^{{-27}} - (6.6465 + 1.6749)\times10^{{-27}} = {ltx(dm)}\ \text{{kg}}"])
+        working=[r"\Delta m = m_{before} - m_{after}", rf"\Delta m = (3.3436 + 5.0083)\times10^{{-27}} - (6.6465 + 1.6749)\times10^{{-27}} = {ltx(dm)}\ \text{{kg}}"])
     En = sig(dm) * C ** 2
     ex.on("Nuclear Reactions").num("Calculate the energy released in one reaction.", En, "J",
         wrong=[(sig(dm) * C, "E = mc² — square c.")], working=[rf"E = mc^2 = {ltx(dm)} \times (3.00\times10^8)^2 = {ltx(En)}\ \text{{J}}"])
@@ -136,7 +136,7 @@ def radium_decay(level="Higher"):
         "particle 6.6465 × 10⁻²⁷ kg. Calculate the decrease in mass in one decay.", dm, "kg",
         wrong=[(mRa - mRn, "Subtract the alpha particle's mass from the mass after as well."),
                (mRa + mRn + mHe, "Mass lost = before − after.")],
-        working=[rf"\Delta m = 375.328\times10^{{-27}} - (368.675\times10^{{-27}} + 6.6465\times10^{{-27}}) = {ltx(dm)}\ \text{{kg}}"])
+        working=[r"\Delta m = m_{before} - m_{after}", rf"\Delta m = 375.328\times10^{{-27}} - (368.675\times10^{{-27}} + 6.6465\times10^{{-27}}) = {ltx(dm)}\ \text{{kg}}"])
     En = sig(dm) * C ** 2
     ex.on("Nuclear Reactions").num("Calculate the energy released in one decay.", En, "J",
         wrong=[(sig(dm) * C, "E = mc² — square c."), (sig(dm) / C ** 2, "Multiply by c², not divide.")],
@@ -190,7 +190,7 @@ def fission_fuel(level="Higher"):
     Etot = m / mU * sig(En)
     ex.on("Nuclear Reactions").num(f"Each uranium-235 nucleus has a mass of 3.90 × 10⁻²⁵ kg. Calculate the energy released when {m:g} kg of uranium-235 fissions completely.",
         Etot, "J", wrong=[(m * sig(En), "First find the number of nuclei: mass ÷ mass of one nucleus."), (m * mU * sig(En), "Divide by the mass of one nucleus; do not multiply.")],
-        working=[rf"N = \frac{{{m:g}}}{{3.90\times10^{{-25}}}} = {ltx(m / mU)}", rf"E = N \times {ltx(En)} = {ltx(Etot)}\ \text{{J}}"])
+        working=[r"E_{total} = NE", rf"N = \frac{{{m:g}}}{{3.90\times10^{{-25}}}} = {ltx(m / mU)}", rf"E = N \times {ltx(En)} = {ltx(Etot)}\ \text{{J}}"])
     ex.on("Nuclear Reactions").choice("Why is it harder to sustain nuclear fusion in a reactor than fission?",
         "The nuclei repel each other, so very high temperature and pressure are needed to bring them close enough.",
         [("Fusion releases no energy.", "Fusion does release energy; the problem is sustaining the conditions."),
@@ -222,7 +222,7 @@ def photocell(level="Higher"):
     W0 = pick(4.3e-19, 5.8e-19, 6.0e-19)
     Ek = sig(Eph) - W0
     ex.on("The Photoelectric Effect").num(f"The metal's work function is {fmt(W0)} J. Calculate the maximum kinetic energy of a photoelectron.", Ek, "J",
-        wrong=[(sig(Eph) + W0, "Ek = hf − work function: subtract.")], working=[rf"E_k = {ltx(Eph)} - {ltx(W0)} = {ltx(Ek)}\ \text{{J}}"])
+        wrong=[(sig(Eph) + W0, "Ek = hf − work function: subtract.")], working=[r"E_k = hf - hf_0", rf"E_k = {ltx(Eph)} - {ltx(W0)} = {ltx(Ek)}\ \text{{J}}"])
     ex.on("The Photoelectric Effect").choice("The lamp is moved closer to the photocell. What changes?",
         "More photoelectrons are emitted per second; their maximum kinetic energy is unchanged.",
         [("The maximum kinetic energy increases.", "Ek depends on frequency, not irradiance."),
@@ -242,7 +242,7 @@ def photocell_graph(level="Higher"):
     wf = H * f0
     ex.on("The Photoelectric Effect").num("Use the graph to find the threshold frequency of metal P, then calculate its work function.", wf, "J",
         wrong=[(f0, "That is the threshold frequency — the work function is hf₀."), (H * (fa + 1) * 1e14, "Read f₀ where the line meets the FREQUENCY axis (Ek = 0).")],
-        working=[rf"f_0 = {fa:g}\times10^{{14}}\ \text{{Hz}}", rf"hf_0 = 6.63\times10^{{-34}} \times {ltx(f0)} = {ltx(wf)}\ \text{{J}}"])
+        working=[r"W = hf_0", rf"f_0 = {fa:g}\times10^{{14}}\ \text{{Hz}}", rf"hf_0 = 6.63\times10^{{-34}} \times {ltx(f0)} = {ltx(wf)}\ \text{{J}}"])
     Ek = H * (fq - fa) * 1e14
     ex.on("The Photoelectric Effect").num(f"Radiation of frequency {fq} × 10¹⁴ Hz falls on metal P. Calculate the maximum kinetic energy of the photoelectrons.", Ek, "J",
         wrong=[(H * fq * 1e14, "That is the photon energy — subtract the work function."), (H * (fq + fa) * 1e14, "Ek = hf − hf₀: subtract.")],
@@ -282,7 +282,7 @@ def hydrogen_lamp(level="Higher"):
     dE = _LEVELS[hi] - _LEVELS[2]
     ex.on("Spectra").num(f"An electron falls from E{hi} to E2. Calculate the energy of the photon emitted.", dE, "J",
         wrong=[(_LEVELS[hi] + _LEVELS[2], "Subtract the levels: E_upper − E_lower."), (abs(_LEVELS[2]), "Find the DIFFERENCE.")],
-        working=[rf"\Delta E = ({ltx(_LEVELS[hi])}) - ({ltx(_LEVELS[2])}) = {ltx(dE)}\ \text{{J}}"])
+        working=[r"\Delta E = E_{upper} - E_{lower}", rf"\Delta E = ({ltx(_LEVELS[hi])}) - ({ltx(_LEVELS[2])}) = {ltx(dE)}\ \text{{J}}"])
     lam = H * C / sig(dE)
     ex.on("Spectra").num("Calculate the wavelength of this light.", lam, "m",
         wrong=[(sig(dE) / H, "That's the frequency; λ = c/f = hc/E."), (H * sig(dE) / C, "λ = hc/E.")],
@@ -292,7 +292,7 @@ def hydrogen_lamp(level="Higher"):
     th = math.degrees(math.asin(sig(lam) / d))
     ex.on("Interference").num(f"The light passes through a grating with {N} lines per mm. Calculate the angle to the first-order maximum, in degrees.", th, "",
         wrong=[(math.degrees(math.atan(sig(lam) / d)), "d sin θ = nλ — use sin⁻¹."), (math.degrees(math.asin(min(1, 2 * sig(lam) / d))), "First order: n = 1.")],
-        working=[rf"d = \frac{{1}}{{{N}\times10^3}} = {ltx(d)}\ \text{{m}}", rf"\sin\theta = \frac{{{ltx(lam)}}}{{{ltx(d)}}}", rf"\theta = {th:.3g}^\circ"])
+        working=[r"d\sin\theta = m\lambda", rf"d = \frac{{1}}{{{N}\times10^3}} = {ltx(d)}\ \text{{m}}", rf"\sin\theta = \frac{{{ltx(lam)}}}{{{ltx(d)}}}", rf"\theta = {th:.3g}^\circ"])
     ex.on("Spectra").choice("Dark lines at the same wavelengths appear in the Sun's spectrum. Why?",
         "Hydrogen in the Sun's cooler outer layers absorbs photons of exactly these energies, exciting electrons to higher levels.",
         [("The Sun's core doesn't emit these wavelengths.", "The core emits a continuous spectrum; the outer gas absorbs."),
@@ -319,10 +319,10 @@ def laser_fibre(level="Higher"):
         wrong=[(C * n, "Light is slower in glass: v = c ÷ n.")], working=[rf"v = \frac{{c}}{{n}} = \frac{{3.00\times10^8}}{{{n:g}}} = {ltx(C / n)}\ \text{{m/s}}"])
     ex.on("Refraction of Light").num("Calculate the wavelength of the light in the fibre, in nm.", lam_nm / n, "nm",
         wrong=[(lam_nm * n, "λ decreases in glass: λ₂ = λ₁ ÷ n."), (lam_nm, "The wavelength changes; the frequency doesn't.")],
-        working=[rf"\lambda_2 = \frac{{{lam_nm}}}{{{n:g}}} = {ltx(lam_nm / n)}\ \text{{nm}}"])
+        working=[r"n = \frac{\lambda_1}{\lambda_2}", rf"\lambda_2 = \frac{{{lam_nm}}}{{{n:g}}} = {ltx(lam_nm / n)}\ \text{{nm}}"])
     thc = math.degrees(math.asin(1 / n))
     ex.on("Refraction of Light").num("Calculate the critical angle for the fibre–air boundary, in degrees.", thc, "",
-        wrong=[(math.degrees(math.acos(1 / n)), "sin θc = 1/n.")], working=[rf"\theta_c = \sin^{{-1}}\left(\frac{{1}}{{{n:g}}}\right) = {thc:.3g}^\circ"])
+        wrong=[(math.degrees(math.acos(1 / n)), "sin θc = 1/n.")], working=[r"\sin\theta_c = \frac{1}{n}", rf"\theta_c = \sin^{{-1}}\left(\frac{{1}}{{{n:g}}}\right) = {thc:.3g}^\circ"])
     ex.on("Refraction of Light").choice("Why does the light stay inside the fibre?",
         "It meets the boundary at more than the critical angle, so it is totally internally reflected.",
         [("It meets the boundary at less than the critical angle.", "Below θc light refracts out."), ("The fibre absorbs light that reaches the edge.", "It's total internal reflection."),
@@ -342,7 +342,7 @@ def particle_accelerator(level="Higher"):
     v = math.sqrt(2 * sig(W) / MP)
     ex.on("Forces on Charged Particles").num("Calculate the speed of the proton (starting from rest).", v, "m/s",
         wrong=[(math.sqrt(sig(W) / MP), "v = √(2W/m)."), (math.sqrt(2 * sig(W) / ME), "Use the PROTON mass.")],
-        working=[rf"v = \sqrt{{\frac{{2 \times {ltx(W)}}}{{1.67\times10^{{-27}}}}}} = {ltx(v)}\ \text{{m/s}}"])
+        working=[r"E_k = \tfrac{1}{2}mv^2", rf"v = \sqrt{{\frac{{2 \times {ltx(W)}}}{{1.67\times10^{{-27}}}}}} = {ltx(v)}\ \text{{m/s}}"])
     ex.on("Forces on Charged Particles").choice("In a circular accelerator, what is the magnetic field used for?",
         "To change the direction of the protons so they follow a circular path.",
         [("To increase the protons' speed.", "The electric field accelerates; the magnetic field steers."),
@@ -455,7 +455,7 @@ def the_sun(level="Higher"):
         wrong=[(P / (4 * math.pi * d), "Square r: A = 4πr²."), (P / d ** 2, "Divide by the sphere's AREA, 4πr².")],
         working=[rf"I = \frac{{P}}{{A}} = \frac{{3.8\times10^{{26}}}}{{4\pi({ltx(d)})^2}} = {ltx(I)}\ \text{{W m}}^{{-2}}"])
     ex.on("Inverse Square Law").num("Calculate the irradiance at twice this distance.", I / 4, "W/m²",
-        wrong=[(I / 2, "Irradiance ∝ 1/d²: doubling d divides I by 4.")], working=[rf"I = \frac{{{ltx(I)}}}{{2^2}} = {ltx(I / 4)}\ \text{{W m}}^{{-2}}"])
+        wrong=[(I / 2, "Irradiance ∝ 1/d²: doubling d divides I by 4.")], working=[r"I_1 d_1^2 = I_2 d_2^2", rf"I = \frac{{{ltx(I)}}}{{2^2}} = {ltx(I / 4)}\ \text{{W m}}^{{-2}}"])
     lam = pick(589, 656, 486)
     ex.on("Spectra").num(f"One absorption line in the Sun's spectrum is at {lam} nm. Calculate the energy of a photon at this wavelength.", H * C / (lam * 1e-9), "J",
         wrong=[(H * C / lam, "Convert nm to m.")], working=[rf"E = \frac{{hc}}{{\lambda}} = {ltx(H * C / (lam * 1e-9))}\ \text{{J}}"])

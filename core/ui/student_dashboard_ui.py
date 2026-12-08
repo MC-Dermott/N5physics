@@ -160,9 +160,30 @@ def render_past_paper_quiz_history(user_id, kind="Past Paper Quiz", heading="Pas
     st.dataframe(df, use_container_width=True, hide_index=True)
 
 
+def render_written_marks(user_id):
+    """Marks the pupil gave themselves on explain questions, by topic."""
+    rows = []
+    try:
+        for table in ("question_attempts", "test_question_attempts"):
+            rows += (get_supabase().table(table).select("qualification,question_type,marks_awarded,marks_available")
+                     .eq("user_id", user_id).gt("marks_available", 0).execute().data or [])
+    except Exception:
+        return          # the marks migration hasn't been run
+    if not rows:
+        return
+    df = pd.DataFrame(rows).groupby(["qualification", "question_type"], as_index=False)[
+        ["marks_awarded", "marks_available"]].sum()
+    df["%"] = (100 * df["marks_awarded"] / df["marks_available"]).round().astype(int)
+    st.subheader("Explain Questions (self-marked)")
+    st.dataframe(df.rename(columns={"qualification": "Level", "question_type": "Topic",
+                                    "marks_awarded": "Marks", "marks_available": "Out of"}),
+                 use_container_width=True, hide_index=True)
+
+
 def render_student_dashboard(user):
     st.header("My Progress")
     render_progress_heatmaps(user["id"])
     render_past_paper_quiz_history(user["id"], "Unit Assessment", "Unit Assessments")
     render_past_paper_quiz_history(user["id"])
+    render_written_marks(user["id"])
     render_common_mistakes(user["id"])

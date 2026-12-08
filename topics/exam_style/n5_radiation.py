@@ -105,7 +105,7 @@ def nuclear_worker(level="N5"):
         working=[rf"H = \dot{{H}}t = {rate:g} \times {hrs} = {rate * hrs:g}\ \mu\text{{Sv}} = {ltx(Hw)}\ \text{{mSv}}"])
     Hy = sig(Hw) * weeks
     ex.on("Dose").num(f"She works {weeks} weeks a year. Calculate her annual equivalent dose from work, in mSv.", Hy, "mSv",
-        wrong=[(sig(Hw) * 52, f"She works {weeks} weeks, not 52.")], working=[rf"H = {ltx(Hw)} \times {weeks} = {ltx(Hy)}\ \text{{mSv}}"])
+        wrong=[(sig(Hw) * 52, f"She works {weeks} weeks, not 52.")], working=[r"H = \dot{H}t", rf"H = {ltx(Hw)} \times {weeks} = {ltx(Hy)}\ \text{{mSv}}"])
     ok = Hy < 20
     ex.on("Dose").choice("The annual limit for a radiation worker is 20 mSv. Is she within it?",
         f"{'Yes' if ok else 'No'} — {fmt(Hy)} mSv is {'less' if ok else 'more'} than 20 mSv.",
@@ -163,7 +163,7 @@ def steriliser(level="N5"):
     Dtot, rate = pick(25000, 30000), pick(0.50, 0.25)
     ex.on("Nuclear Radiation and Dosimetry").num(f"Each mask must receive an absorbed dose of {Dtot // 1000} kGy. The steriliser gives {rate:g} Gy each second. Determine the time needed.",
         Dtot / rate, "s", wrong=[(Dtot / 1000 / rate, "Convert kGy to Gy."), (Dtot * rate, "time = dose ÷ dose per second.")],
-        working=[rf"t = \frac{{{Dtot}}}{{{rate:g}}} = {fmt(Dtot / rate)}\ \text{{s}}"])
+        working=[r"\dot{H} = \frac{H}{t}", rf"t = \frac{{{Dtot}}}{{{rate:g}}} = {fmt(Dtot / rate)}\ \text{{s}}"])
     m = pick(2.2e-3, 3.0e-3, 4.0e-3)
     E = Dtot * m
     ex.on("Nuclear Radiation and Dosimetry").num(f"Each mask has a mass of {fmt(m)} kg. Calculate the energy absorbed by each mask.", E, "J",
@@ -190,7 +190,7 @@ def icebreaker(level="N5"):
         wrong=[(P * 3600, "Convert MW to W."), (P * 1e6 * 60, "One hour = 3600 s.")], working=[r"P = \frac{E}{t}", rf"E = {P}\times10^6 \times 3600 = {ltx(E)}\ \text{{J}}"])
     ex.on("Half-Life, Fission and Fusion").num(f"Each fission releases {fmt(e)} J. Determine the minimum number of fissions each hour.", sig(E) / e, "",
         wrong=[(P * 1e6 / e, "That's per second — the question asks per hour (course report 2022)."), (e * sig(E), "Divide the energy by the energy per fission.")],
-        working=[rf"N = \frac{{{ltx(E)}}}{{{ltx(e)}}} = {ltx(sig(E) / e)}"])
+        working=[r"E_{total} = NE", rf"N = \frac{{{ltx(E)}}}{{{ltx(e)}}} = {ltx(sig(E) / e)}"])
     ex.on("Half-Life, Fission and Fusion").choice("How does one fission keep the reactor running?", "Neutrons released go on to split further nuclei — a chain reaction.",
         [("The same nucleus keeps splitting.", "Different nuclei (course report 2024)."), ("Electrons released split more nuclei.", "Neutrons."),
          ("The neutrons split into smaller neutrons.", "Neutrons are released, not split.")])

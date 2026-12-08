@@ -131,7 +131,7 @@ def beach_waves(level="N5"):
     lam = D / n_w
     ex.on("Waves Combined").num(f"The distance from the first crest to the last across {n_w} complete waves is {D} m. Calculate the wavelength.",
         lam, "m", wrong=[(D / (n_w + 1), f"{n_w} complete waves span {D} m."), (D, "Divide by the number of waves.")],
-        working=[rf"\lambda = \frac{{{D}}}{{{n_w}}} = {ltx(lam)}\ \text{{m}}"])
+        working=[r"d = n\lambda", rf"\lambda = \frac{{{D}}}{{{n_w}}} = {ltx(lam)}\ \text{{m}}"])
     v = sig(f) * lam
     ex.on("Wave Speed").num("Calculate the speed of the waves.", v, "m/s",
         wrong=[(sig(f) / lam, "v = f × λ."), (lam / sig(f) if sig(f) != 1 else lam * 2, "v = f × λ.")],
@@ -157,9 +157,9 @@ def thunderstorm(level="N5"):
     f = pick(50, 85, 100, 170)
     ex.on("Wave Speed").num(f"A rumble of thunder has a frequency of {f} Hz. Calculate its wavelength.", 340 / f, "m",
         wrong=[(340 * f, "λ = v ÷ f."), (C / f, "Sound travels at 340 m/s.")],
-        working=[rf"\lambda = \frac{{340}}{{{f}}} = {ltx(340 / f)}\ \text{{m}}"])
+        working=[r"v = f\lambda", rf"\lambda = \frac{{340}}{{{f}}} = {ltx(340 / f)}\ \text{{m}}"])
     ex.on("Period & Frequency").num("Calculate the period of this sound wave.", 1 / f, "s",
-        wrong=[(f, "T = 1 ÷ f.")], working=[rf"T = \frac{{1}}{{{f}}} = {ltx(1 / f)}\ \text{{s}}"])
+        wrong=[(f, "T = 1 ÷ f.")], working=[r"T = \frac{1}{f}", rf"T = \frac{{1}}{{{f}}} = {ltx(1 / f)}\ \text{{s}}"])
     ex.on("Waves Combined").choice("Which describes a sound wave?",
         "Longitudinal — the particles vibrate along the direction the wave travels.",
         [("Transverse — the particles vibrate at right angles to the direction of travel.", "That's light or water waves."),
@@ -206,7 +206,7 @@ def ripple_tank(level="N5"):
     lam = L / n
     ex.on("Wave Parameters and Behaviours").num(f"The distance across {n} complete waves is {L:g} m. Calculate the wavelength.", lam, "m",
         wrong=[(L / (n + 1), f"There are exactly {n} wavelengths."), (L * n, "Divide the distance by the number of waves.")],
-        working=[rf"\lambda = \frac{{{L:g}}}{{{n}}} = {fmt(lam)}\ \text{{m}}"])
+        working=[r"d = n\lambda", rf"\lambda = \frac{{{L:g}}}{{{n}}} = {fmt(lam)}\ \text{{m}}"])
     v = f * lam
     ex.on("Wave Parameters and Behaviours").num("Calculate the speed of the waves.", v, "m/s",
         wrong=[(f / lam, "v = f × λ."), (lam / f, "v = f × λ.")], working=[rf"v = f\lambda = {fmt(f)} \times {fmt(lam)} = {fmt(v)}\ \text{{m/s}}"])

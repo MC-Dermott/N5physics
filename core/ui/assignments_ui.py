@@ -11,6 +11,7 @@ from core.db.client import get_supabase
 from core.engine.question_factory import (
     QUAL_REGISTRY, generate_question, has_unit_assessment, is_exam_style_test, make_test_generator, test_length,
 )
+from utils.scoring import score_of
 from core.engine.session_manager import reset_test
 from core.ui.mixed_assignment_ui import render_mixed_assignment
 from core.ui.test_ui import render_review, render_test
@@ -196,7 +197,8 @@ def render_assignment_runner(user):
         progress.delete_progress(user["id"], item["id"])
         ctx["cleared"] = True
     if test.get("complete") and test["results"]:
-        pct = 100 * sum(test["results"]) / len(test["results"])
+        got, out_of = score_of(test)
+        pct = 100 * got / out_of
         if pct >= a["pass_pct"]:
             st.success(f"✅ {pct:.0f}% — this one is complete and your score is recorded. "
                        "You can look back over it from My Assignments.")

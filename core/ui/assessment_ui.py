@@ -2,7 +2,7 @@ import streamlit as st
 
 from core.engine.assessment_generator import generate_assessment, TOTAL_MARKS, PASS_MARK
 from core.engine.session_manager import reset_assessment
-from core.ui.feedback_ui import check_answer, render_feedback, render_working
+from core.ui.feedback_ui import check_answer, render_feedback, render_working, is_calculation
 from core.ui.test_nav import GO_BACK_HINT, ensure_slots, nav_buttons, refill
 
 _UNIT_HINT = ("Use `/` for per and `^2` for squared — e.g. `m/s`, `m/s^2`. Units are not case sensitive. "
@@ -126,7 +126,7 @@ def _render_summary(unit, assessment):
                 )
                 if q_ref.working:
                     with st.expander("📖 Worked Solution"):
-                        render_working(q_ref.working)
+                        render_working(q_ref.working, marks=is_calculation(q_ref))
         else:
             with st.container(border=True):
                 st.error(
@@ -139,7 +139,7 @@ def _render_summary(unit, assessment):
                 working = (distractor or {}).get("working") or q_ref.working
                 if working:
                     with st.expander("📖 Worked Solution"):
-                        render_working(working)
+                        render_working(working, marks=is_calculation(q_ref))
 
     st.markdown("---")
 

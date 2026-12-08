@@ -58,7 +58,7 @@ def _cyclist_bend(level=LEVEL):
     R, m = uni(18.0, 35.0), pick(72, 78, 84)
     ex.on(_KIN).num(f"Calculate the velocity of the cyclist at t = {t:g} s.", v, "m s⁻¹",
                     wrong=[(v - u, "Include the constant of integration."), (u + k * t**2, "∫kt dt = ½kt².")],
-                    working=[rf"v = \int {k:g}t\,dt = {ltx(k/2)}t^2 + {u:g}", rf"v = {ltx(v)}\ \mathrm{{m\,s^{{-1}}}}"])
+                    working=[r"v = \int a\,dt", rf"v = \int {k:g}t\,dt = {ltx(k/2)}t^2 + {u:g}", rf"v = {ltx(v)}\ \mathrm{{m\,s^{{-1}}}}"])
     ex.num(f"Calculate the distance travelled in the first {t:g} s.", s, "m",
            wrong=[(u * t + 0.5 * k * t * t**2, "The acceleration changes, so integrate.")],
            working=[rf"s = \int v\,dt = {ltx(k/6)}t^3 + {u:g}t", rf"s = {ltx(s)}\ \mathrm{{m}}"])
@@ -86,12 +86,12 @@ def _spin_drier(level=LEVEL):
     F = m * r * ws**2
     ex.on(_ANG).num("Calculate the maximum angular velocity of the drum in rad s⁻¹.", w, "rad s⁻¹",
                     wrong=[(rpm / 60, "Multiply by 2π.")],
-                    working=[rf"\omega = \frac{{{rpm} \times 2\pi}}{{60}} = {ltx(w)}\ \mathrm{{rad\,s^{{-1}}}}"])
+                    working=[r"\omega = \frac{d\theta}{dt}", rf"\omega = \frac{{{rpm} \times 2\pi}}{{60}} = {ltx(w)}\ \mathrm{{rad\,s^{{-1}}}}"])
     ex.num("Calculate the angular acceleration of the drum.", alpha, "rad s⁻²",
            working=[r"\omega = \omega_o + \alpha t", rf"\alpha = {ltx(alpha)}\ \mathrm{{rad\,s^{{-2}}}}"])
     ex.num("Determine the number of revolutions made while the drum speeds up.", theta / (2 * math.pi), "",
            wrong=[(theta, "That is in radians. Divide by 2π.")],
-           working=[rf"\theta = \tfrac{{1}}{{2}}\alpha t^2 = {ltx(theta)}\ \mathrm{{rad}}",
+           working=[r"\theta = \omega_o t + \tfrac{1}{2}\alpha t^2", rf"\theta = \tfrac{{1}}{{2}}\alpha t^2 = {ltx(theta)}\ \mathrm{{rad}}",
                     rf"\frac{{\theta}}{{2\pi}} = {ltx(theta/(2*math.pi))}"],
            scaffold=[("What is the angular displacement?", theta, "rad")])
     ex.on(_CEN).num(f"At maximum speed, calculate the centripetal force on an item of mass {m:g} kg, {r:g} m from "

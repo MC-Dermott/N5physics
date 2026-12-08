@@ -32,7 +32,7 @@ def rising_balloon(level="Higher"):
     ex.num("Calculate the velocity of the sandbag just before it hits the ground (take upwards as positive).", v, "m/s",
            wrong=[(-v, "The bag is moving DOWN, so its velocity is negative."), (-math.sqrt(2 * G * h), "Include the initial velocity (or fall from the maximum height)."),
                   (u - 2 * G * h, "Use v² = u² + 2as and take the square root.")],
-           working=[rf"v^2 = {u:g}^2 + 2(-9.8)(-{h})", rf"v = {ltx(v)}\ \text{{m/s}}"])
+           working=[r"v^2 = u^2 + 2as", rf"v^2 = {u:g}^2 + 2(-9.8)(-{h})", rf"v = {ltx(v)}\ \text{{m/s}}"])
     t = (u - sig(v)) / G
     ex.num("Calculate the time from release until the sandbag hits the ground.", t, "s",
            wrong=[((-sig(v) - u) / G, "u and v have opposite signs."), (math.sqrt(2 * h / G), "The bag is not released from rest."),
@@ -58,11 +58,11 @@ def emergency_stop(level="Higher"):
     brake = u ** 2 / (2 * dec)
     ex.num(f"The brakes then give a constant acceleration of −{dec:g} m/s². Calculate the braking distance.", brake, "m",
            wrong=[(u ** 2 / dec, "v² = u² + 2as: include the 2."), (u / dec, "That's the braking time.")],
-           working=[rf"0 = {u}^2 + 2(-{dec:g})s", rf"s = {ltx(brake)}\ \text{{m}}"])
+           working=[r"v^2 = u^2 + 2as", rf"0 = {u}^2 + 2(-{dec:g})s", rf"s = {ltx(brake)}\ \text{{m}}"])
     total = tr + u / dec
     ex.num("Calculate the total time from the driver seeing the hazard until the car stops.", total, "s",
            wrong=[(u / dec, "Add the reaction time."), ((sig(think) + sig(brake)) / u, "The car slows down while braking, so d ÷ u is too short.")],
-           working=[rf"0 = {u} + (-{dec:g})t \Rightarrow t = {ltx(u / dec)}\ \text{{s}}", rf"t_{{total}} = {tr:g} + {ltx(u / dec)} = {ltx(total)}\ \text{{s}}"],
+           working=[r"v = u + at", rf"0 = {u} + (-{dec:g})t \Rightarrow t = {ltx(u / dec)}\ \text{{s}}", rf"t_{{total}} = {tr:g} + {ltx(u / dec)} = {ltx(total)}\ \text{{s}}"],
            scaffold=[("Braking time, in s?", u / dec, "s")])
     ex.choice("Which describes the velocity–time graph from when the driver sees the hazard?",
               "A horizontal line during the reaction time, then a straight line falling to zero.",
@@ -96,7 +96,7 @@ def bouncing_ball_graph(level="Higher"):
     h2 = 0.5 * t2 * v2
     ex.num("Determine the maximum height reached after the first bounce.", h2, "m",
            wrong=[(t2 * v2, "The area is a triangle."), (0.5 * t_top * v2, "Use only the time from leaving the ground to the top.")],
-           working=[rf"s = \tfrac{{1}}{{2}} \times ({t_top:g} - {t_up:g}) \times {v2:g} = {ltx(h2)}\ \text{{m}}"])
+           working=[r"s = \text{area under the } v\text{-}t \text{ graph}", rf"s = \tfrac{{1}}{{2}} \times ({t_top:g} - {t_up:g}) \times {v2:g} = {ltx(h2)}\ \text{{m}}"])
     ex.choice("Why do sections OP and QR of the graph have the same gradient?", "The ball has the same acceleration (due to gravity) whenever it is in the air.",
               [("The ball has the same speed in both sections.", "The speeds differ; the gradient is acceleration."),
                ("The ball travels the same distance in both sections.", "Distance is the area, and the areas differ."),
@@ -167,7 +167,7 @@ def crate_on_ramp(level="Higher"):
     ex.num("The rope is released and the crate, momentarily at rest, slides back down. The frictional force has the same size. Calculate its acceleration.",
            a, "m/s²",
            wrong=[((sig(along) + f) / m, "Sliding DOWN, friction acts UP the ramp."), (sig(along) / m, "Subtract the friction."), (G, "It is on a slope, not in free fall.")],
-           working=[rf"a = \frac{{{ltx(along)} - {fmt(f)}}}{{{m}}} = {ltx(a)}\ \text{{m/s}}^2"])
+           working=[r"F = ma", rf"a = \frac{{{ltx(along)} - {fmt(f)}}}{{{m}}} = {ltx(a)}\ \text{{m/s}}^2"])
     ex.choice("The ramp is made steeper. What happens to the tension needed to pull the crate at constant speed, if friction is unchanged?",
               "It increases, because the component of weight down the ramp increases.",
               [("It decreases, because cos θ decreases.", "Down the ramp is mg sin θ."),
@@ -185,7 +185,7 @@ def hanging_sign(level="Higher"):
     vert = sig(W) / 2
     ex.num("Determine the vertical component of the tension in one cable.", vert, "N",
            wrong=[(W, "TWO cables share the weight."), (vert * math.sin(math.radians(th)), "The vertical components simply add to equal the weight.")],
-           working=[rf"2T_v = W \Rightarrow T_v = {ltx(vert)}\ \text{{N}}"])
+           working=[r"2T_v = W", rf"2T_v = W \Rightarrow T_v = {ltx(vert)}\ \text{{N}}"])
     T = sig(vert) / math.sin(math.radians(th))
     ex.num("Calculate the tension in each cable.", T, "N",
            wrong=[(sig(vert) / math.cos(math.radians(th)), "The angle is to the HORIZONTAL, so T_v = T sin θ."),
@@ -230,7 +230,7 @@ def air_track_collision(level="Higher"):
     after = 0.5 * mp * vp ** 2 + 0.5 * mq * sig(vq) ** 2
     ex.num("Calculate the total kinetic energy before the collision.", before, "J",
            wrong=[(abs(0.5 * mp * up ** 2 - 0.5 * mq * uq ** 2), "Kinetic energy is a scalar: add them."), (0.5 * mp * up ** 2, "Include BOTH vehicles.")],
-           working=[rf"E_k = \tfrac12({mp:g})({up:g})^2 + \tfrac12({mq:g})({uq:g})^2 = {ltx(before)}\ \text{{J}}"])
+           working=[r"E_k = \tfrac{1}{2}m_1v_1^2 + \tfrac{1}{2}m_2v_2^2", rf"E_k = \tfrac12({mp:g})({up:g})^2 + \tfrac12({mq:g})({uq:g})^2 = {ltx(before)}\ \text{{J}}"])
     ex.choice(f"The total kinetic energy after the collision is {fmt(after)} J. What type of collision is this?",
               "Inelastic, because the total kinetic energy before is greater than the total kinetic energy after.",
               [("Elastic, because momentum is conserved.", "Momentum is conserved in elastic and inelastic collisions."),
@@ -360,7 +360,7 @@ def weather_satellite(level="Higher"):
     surf = G_N * ME * ms / RE ** 2
     ex.num("Calculate the gravitational force on the satellite when it was at the Earth's surface, using the same relationship.", surf, "N",
            wrong=[(G_N * ME * ms / RE, "Square the radius."), (F, "At the surface r is the radius of the Earth.")],
-           working=[rf"F = \frac{{6.67\times10^{{-11}} \times 6.0\times10^{{24}} \times {ms}}}{{(6.4\times10^6)^2}} = {ltx(surf)}\ \text{{N}}"])
+           working=[r"F = \frac{Gm_1m_2}{r^2}", rf"F = \frac{{6.67\times10^{{-11}} \times 6.0\times10^{{24}} \times {ms}}}{{(6.4\times10^6)^2}} = {ltx(surf)}\ \text{{N}}"])
     ex.choice("A second satellite has twice the mass and is twice as far from the centre of the Earth. How does the force on it compare with the force on the first?",
               "It is half as large.",
               [("It is the same.", "Doubling m doubles F, but doubling r quarters it."), ("It is a quarter as large.", "Include the effect of doubling the mass."),
@@ -420,13 +420,13 @@ def passing_siren(level="Higher"):
     rec = fs * vair / (vair + vs)
     ex.num("Calculate the frequency heard after the vehicle has passed and is moving away.", rec, "Hz",
            wrong=[(app, "Moving away: use v + v_s."), (fs * (vair + vs) / vair, "f_o = f_s × v ÷ (v + v_s).")],
-           working=[rf"f_o = {fs} \times \frac{{340}}{{340 + {vs}}} = {ltx(rec)}\ \text{{Hz}}"])
+           working=[r"f_o = f_s\left(\frac{v}{v \pm v_s}\right)", rf"f_o = {fs} \times \frac{{340}}{{340 + {vs}}} = {ltx(rec)}\ \text{{Hz}}"])
     v2 = pick(12, 15, 24, 29)
     heard = round(fs * vair / (vair - v2))
     spd = vair * (1 - fs / heard)
     ex.num(f"On another journey the observer hears {heard} Hz as the vehicle approaches. Calculate the vehicle's speed.", spd, "m/s",
            wrong=[(vair * (heard / fs - 1), "Approaching: f_o = f_s v ÷ (v − v_s); rearrange for v_s."), (heard - fs, "Use the Doppler relationship.")],
-           working=[rf"{heard} = {fs} \times \frac{{340}}{{340 - v_s}}", rf"v_s = {ltx(spd)}\ \text{{m/s}}"])
+           working=[r"f_o = f_s\left(\frac{v}{v \pm v_s}\right)", rf"{heard} = {fs} \times \frac{{340}}{{340 - v_s}}", rf"v_s = {ltx(spd)}\ \text{{m/s}}"])
     ex.choice("Explain, in terms of wavefronts, why the frequency heard is higher as the vehicle approaches.",
               "The wavefronts ahead of the vehicle are closer together, so more reach the observer each second.",
               [("The siren emits more wavefronts each second.", "The siren's own frequency does not change."),
@@ -459,7 +459,7 @@ def galaxy_redshift(level="Higher"):
     ly = sig(d) / (C * 365.25 * 24 * 3600)
     ex.num("Express this distance in light-years.", ly, "ly",
            wrong=[(sig(d) / C, "That gives a time in seconds; divide by the number of metres in a light-year."), (sig(d) * C * 365.25 * 24 * 3600, "Divide by the size of a light-year.")],
-           working=[r"1\ \text{ly} = 3.00\times10^8 \times 365.25 \times 24 \times 3600 = 9.47\times10^{15}\ \text{m}", rf"d = {ltx(ly)}\ \text{{ly}}"])
+           working=[r"d = vt", r"1\ \text{ly} = 3.00\times10^8 \times 365.25 \times 24 \times 3600 = 9.47\times10^{15}\ \text{m}", rf"d = {ltx(ly)}\ \text{{ly}}"])
     ex.choice("Light from most galaxies is redshifted, and more distant galaxies have greater recessional velocities. What is this evidence for?",
               "The Universe is expanding, which supports the Big Bang theory.",
               [("The Universe is contracting.", "Contraction would give blueshifts."),

@@ -401,7 +401,8 @@ st.session_state.last_question_set = question_set
 
 if question_set == "Explain":
     st.divider()
-    render_explain(explain_questions, f"{topic}_{question_type}")
+    render_explain(explain_questions, f"{topic}_{question_type}", user_id=user_id,
+                   qualification=qualification, unit=topic, topic=question_type)
     st.stop()
 
 if question_set == "Exam style":

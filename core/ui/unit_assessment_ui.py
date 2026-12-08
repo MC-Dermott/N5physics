@@ -7,6 +7,8 @@ import streamlit as st
 from core.engine.question_factory import build_unit_assessment, has_unit_assessment
 from core.engine.session_manager import reset_test
 from core.ui.test_ui import render_active_question, render_review
+from core.ui.written_ui import SELF_MARK_NOTE
+from utils.scoring import item_marks, score_of
 
 UNIT_ASSESSMENT = "Unit Assessment"
 
@@ -14,14 +16,15 @@ UNIT_ASSESSMENT = "Unit Assessment"
 def _topic_breakdown(test):
     """(topic, score, total) for each topic, in the order the questions were asked."""
     scores = OrderedDict()
-    for correct, (_result, _distractor, part) in zip(test["results"], test["feedback"]):
+    for result_type, distractor, part in test["feedback"]:
         got, out_of = scores.get(part.question_type, (0, 0))
-        scores[part.question_type] = (got + int(correct), out_of + 1)
+        marks, available = item_marks(result_type, distractor, part)
+        scores[part.question_type] = (got + marks, out_of + available)
     return [(topic, got, out_of) for topic, (got, out_of) in scores.items()]
 
 
 def _render_summary(unit, test):
-    score, total = sum(test["results"]), len(test["results"])
+    score, total = score_of(test)
     pct = round(100 * score / total) if total else 0
 
     st.markdown(f"## {UNIT_ASSESSMENT}: {unit}")
@@ -45,7 +48,7 @@ def _render_summary(unit, test):
 
 
 def render_unit_assessment(unit, qualification, user_id=None, assignment_id=None):
-    from core.db.tracker import save_test_result, save_test_question_attempt
+    from core.db.tracker import save_test_result, save_test_feedback
 
     test = st.session_state.test
     # --- Start screen ---
@@ -56,8 +59,8 @@ def render_unit_assessment(unit, qualification, user_id=None, assignment_id=None
         st.markdown(f"### {UNIT_ASSESSMENT}: {unit}")
         st.markdown(
             "Exam-style questions from across the whole unit, like a section of an SQA paper — "
-            "chosen so that between them they cover the unit's topics. Every part is marked "
-            "automatically, and you'll get a breakdown by topic at the end."
+            "chosen so that between them they cover the unit's topics. Calculations are marked "
+            f"automatically. {SELF_MARK_NOTE} You'll get a breakdown by topic at the end."
         )
         if st.button("Start Unit Assessment", type="primary"):
             reset_test()
@@ -69,14 +72,11 @@ def render_unit_assessment(unit, qualification, user_id=None, assignment_id=None
     if test["complete"]:
         if not test.get("saved") and user_id:
             if not save_test_result(user_id, qualification, unit, UNIT_ASSESSMENT,
-                                    sum(test["results"]), len(test["results"]),
+                                    *score_of(test),
                                     assignment_id=assignment_id, review_state=test) and assignment_id:
                 st.error("Your score could not be saved, so it won't count towards the assignment. "
                          "Please tell your teacher.")
-            for result_type, distractor, q in test["feedback"]:
-                mistake = distractor.get("mistake") if result_type == "distractor" and distractor else None
-                save_test_question_attempt(user_id, qualification, q.topic, q.question_type,
-                                           result_type == "correct", mistake)
+            save_test_feedback(user_id, qualification, test["feedback"])
             test["saved"] = True
         _render_summary(unit, test)
         if st.button("Start New Unit Assessment", type="primary"):

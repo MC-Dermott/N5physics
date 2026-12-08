@@ -20,10 +20,10 @@ def athlete(level=LEVEL):
     a, b, t = uni(0.10, 0.40, 2), uni(1.2, 2.6), uni(2.5, 4.0)
     v, s, acc = a * t**2 + b * t, a * t**3 / 3 + b * t**2 / 2, 2 * a * t + b
     ex.num(f"Determine the speed of the athlete at t = {t:g} s.", v, "m s⁻¹",
-           working=[rf"v = {a:g}({t:g})^2 + {b:g}({t:g}) = {ltx(v)}\ \mathrm{{m\,s^{{-1}}}}"])
+           working=[r"v = \frac{ds}{dt}", rf"v = {a:g}({t:g})^2 + {b:g}({t:g}) = {ltx(v)}\ \mathrm{{m\,s^{{-1}}}}"])
     ex.num(f"Determine, using calculus methods, the distance travelled in this time.", s, "m",
            wrong=[(v * t / 2, "The acceleration is not constant — integrate."), (v * t, "Integrate v with respect to t.")],
-           working=[rf"s = \int_0^{{{t:g}}} v\,dt = \left[{ltx(a/3)}t^3 + {ltx(b/2)}t^2\right] = {ltx(s)}\ \mathrm{{m}}"])
+           working=[r"s = \int v\,dt", rf"s = \int_0^{{{t:g}}} v\,dt = \left[{ltx(a/3)}t^3 + {ltx(b/2)}t^2\right] = {ltx(s)}\ \mathrm{{m}}"])
     ex.num(f"Determine the acceleration at t = {t:g} s.", acc, "m s⁻²",
            wrong=[(v / t, "Differentiate v.")], working=[rf"a = \frac{{dv}}{{dt}} = {ltx(acc)}\ \mathrm{{m\,s^{{-2}}}}"])
     return ex.build(f"For the first part of a race, an athlete's speed in m s⁻¹ is modelled by **v = {a:g}t² + {b:g}t**.")
@@ -62,7 +62,7 @@ def flywheel_stop(level=LEVEL):
            wrong=[(v * r, "v = rω.")], working=[rf"\omega = \frac{{v}}{{r}} = {ltx(w)}\ \mathrm{{rad\,s^{{-1}}}}"])
     ex.num(f"The wheel then slows with angular acceleration {als:g} rad s⁻² for {t:g} s. Determine the number of revolutions it makes in this time.",
            th / (2 * math.pi), "", wrong=[(th, "Divide the angle by 2π.")],
-           working=[rf"\theta = \omega_o t + \tfrac12\alpha t^2 = {ltx(th)}\ \mathrm{{rad}}", rf"\frac{{\theta}}{{2\pi}} = {ltx(th/(2*math.pi))}"],
+           working=[r"\theta = \omega_o t + \tfrac{1}{2}\alpha t^2", rf"\theta = \omega_o t + \tfrac12\alpha t^2 = {ltx(th)}\ \mathrm{{rad}}", rf"\frac{{\theta}}{{2\pi}} = {ltx(th/(2*math.pi))}"],
            scaffold=[("What is the angular displacement?", th, "rad")])
     ex.choice("With a smaller angular deceleration over the same time, how would the number of revolutions compare, and why?",
               "Greater, because the smaller angular acceleration means a greater angular displacement in this time.",
@@ -171,7 +171,7 @@ def gymnast(level=LEVEL):
     I2 = sig(I * pick(0.35, 0.45, 0.55), 2)
     w2 = sig(I) * w / I2
     ex.num("Show that the gymnast can be modelled as a rod rotating about one end: calculate the moment of inertia.", I, "kg m²",
-           wrong=[(m * l**2 / 12, "The bar is at one end of the 'rod'.")], working=[rf"I = \tfrac13 ml^2 = {ltx(I)}\ \mathrm{{kg\,m^2}}"])
+           wrong=[(m * l**2 / 12, "The bar is at one end of the 'rod'.")], working=[r"I = \tfrac{1}{3}ml^2", rf"I = \tfrac13 ml^2 = {ltx(I)}\ \mathrm{{kg\,m^2}}"])
     ex.num(f"The straight gymnast rotates at {w:g} rad s⁻¹. Calculate the angular momentum.", sig(I) * w, "kg m² s⁻¹",
            working=[rf"L = I\omega = {ltx(sig(I)*w)}\ \mathrm{{kg\,m^2\,s^{{-1}}}}"])
     ex.num(f"The gymnast moves into a pike position with moment of inertia {I2:g} kg m². Ignoring external torques, calculate the new angular velocity.",
@@ -315,7 +315,7 @@ def vibrating_string(level=LEVEL):
     ff, lv = w / (2 * math.pi), 2 * math.pi / k
     frac = pick(0.12, 0.25, 0.40)
     ex.num("Determine the frequency of the wave.", ff, "Hz", wrong=[(w, "That is 2πf.")],
-           working=[rf"2\pi f = {w:g} \qquad f = {ltx(ff)}\ \mathrm{{Hz}}"])
+           working=[r"\omega = 2\pi f", rf"2\pi f = {w:g} \qquad f = {ltx(ff)}\ \mathrm{{Hz}}"])
     ex.num("Determine the speed of the wave.", ff * lv, "m s⁻¹", wrong=[(ff * k, "The coefficient of x is 2π/λ.")],
            working=[rf"\lambda = \frac{{2\pi}}{{{k:g}}} = {ltx(lv)}\ \mathrm{{m}}", rf"v = f\lambda = {ltx(ff*lv)}\ \mathrm{{m\,s^{{-1}}}}"],
            scaffold=[("What is the wavelength?", lv, "m")])

@@ -19,11 +19,11 @@ def signal_generator(level="Higher"):
     peak = div * gain
     ex.num("Determine the peak voltage of the output.", peak, "V",
            wrong=[(2 * peak, "Measure from the centre line, not crest to trough."), (gain / div, "Multiply the divisions by the Y-gain.")],
-           working=[rf"V_{{peak}} = {div:g} \times {gain:g} = {ltx(peak)}\ \text{{V}}"])
+           working=[r"V_{peak} = \text{divisions} \times \text{Y-gain}", rf"V_{{peak}} = {div:g} \times {gain:g} = {ltx(peak)}\ \text{{V}}"])
     rms = sig(peak) / R2
     ex.num("Calculate the r.m.s. voltage.", rms, "V",
            wrong=[(sig(peak) * R2, "Divide by √2."), (sig(peak) / 2, "V_rms = V_peak ÷ √2, not ÷ 2.")],
-           working=[rf"V_{{rms}} = \frac{{{ltx(peak)}}}{{\sqrt2}} = {ltx(rms)}\ \text{{V}}"])
+           working=[r"V_{rms} = \frac{V_{peak}}{\sqrt{2}}", rf"V_{{rms}} = \frac{{{ltx(peak)}}}{{\sqrt2}} = {ltx(rms)}\ \text{{V}}"])
     T = waves * tb / 1000
     ex.num("Determine the frequency of the output.", 1 / T, "Hz",
            wrong=[(1 / (waves * tb), "Convert ms to s."), (1 / (tb / 1000), "Use the number of divisions for one whole wave."), (T, "f = 1 ÷ T.")],
@@ -59,7 +59,7 @@ def sensor_divider(level="Higher"):
     v2 = vs * r2 / total
     ex.num(f"Determine the potential difference across the {r2} Ω resistor.", v2, "V",
            wrong=[(vs * r1 / total, f"That's the p.d. across the {r1} Ω resistor."), (vs * r2 / r1, "V₂ = R₂ ÷ (R₁ + R₂) × V_S.")],
-           working=[rf"V_2 = \left(\frac{{{r2}}}{{{r1} + {r2}}}\right) \times {vs:g} = {ltx(v2)}\ \text{{V}}"])
+           working=[r"V_2 = \left(\frac{R_2}{R_1 + R_2}\right)V_S", rf"V_2 = \left(\frac{{{r2}}}{{{r1} + {r2}}}\right) \times {vs:g} = {ltx(v2)}\ \text{{V}}"])
     ex.num(f"Calculate the power dissipated in the {r2} Ω resistor.", sig(v2) ** 2 / r2, "W",
            wrong=[(vs ** 2 / r2, "Use the p.d. across this resistor, not the supply p.d."), (sig(v2) / r2, "That's the current.")],
            working=[rf"P = \frac{{V^2}}{{R}} = \frac{{{ltx(v2)}^2}}{{{r2}}} = {ltx(sig(v2) ** 2 / r2)}\ \text{{W}}"])
@@ -68,7 +68,7 @@ def sensor_divider(level="Higher"):
     ex.num(f"A second {r2} Ω resistor is connected in parallel with the first one. Determine the new p.d. across the pair.", new, "V",
            wrong=[(v2, "The resistance of that part of the circuit has changed."), (vs * 2 * r2 / (r1 + 2 * r2), "Resistors in parallel have a SMALLER combined resistance."),
                   (sig(v2) / 2, "Find the combined resistance, then use the potential divider again.")],
-           working=[rf"R_p = {ltx(par)}\ \Omega", rf"V = \left(\frac{{{ltx(par)}}}{{{r1} + {ltx(par)}}}\right) \times {vs:g} = {ltx(new)}\ \text{{V}}"],
+           working=[r"V_2 = \left(\frac{R_2}{R_1 + R_2}\right)V_S", rf"R_p = {ltx(par)}\ \Omega", rf"V = \left(\frac{{{ltx(par)}}}{{{r1} + {ltx(par)}}}\right) \times {vs:g} = {ltx(new)}\ \text{{V}}"],
            scaffold=[("Combined resistance of the parallel pair, in Ω?", par, "Ω")])
     ex.choice(f"When the second resistor is added, what happens to the p.d. across the {r1} Ω resistor, and why?",
               "It increases: the total resistance falls, so the current from the supply rises.",
@@ -90,7 +90,7 @@ def supply_graph(level="Higher"):
     ex.num(f"The graph starts at (0 A, {emf:g} V) and ends at ({imax:g} A, {v_end:g} V). Determine the internal resistance.", r, "Ω",
            wrong=[(-r, "The gradient is −r; the resistance itself is positive."), (v_end / imax, "That's the external resistance at this point."),
                   (imax / (emf - v_end), "r = −gradient = ΔV ÷ ΔI.")],
-           working=[rf"\text{{gradient}} = \frac{{{v_end:g} - {emf:g}}}{{{imax:g} - 0}} = -{ltx(r)}", rf"r = {ltx(r)}\ \Omega"])
+           working=[r"\text{gradient} = \frac{y_2 - y_1}{x_2 - x_1}", rf"\text{{gradient}} = \frac{{{v_end:g} - {emf:g}}}{{{imax:g} - 0}} = -{ltx(r)}", rf"r = {ltx(r)}\ \Omega"])
     isc = emf / r
     ex.num("Calculate the short-circuit current.", isc, "A",
            wrong=[(imax, "On a short circuit the terminal p.d. is zero; the plotted points do not reach that."), (emf * r, "I = E ÷ r.")],

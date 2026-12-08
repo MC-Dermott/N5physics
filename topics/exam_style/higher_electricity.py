@@ -78,7 +78,7 @@ def lighthouse(level="Higher"):
                   f"Calculate the r.m.s. voltage of the supply.", rms, "V",
                   wrong=[(2 * pk / R2, "Measure from the centre line — crest to trough is peak-to-peak."), (pk * R2, "Divide by √2 for the r.m.s. value."),
                          (pk, "That's the peak voltage.")],
-                  working=[rf"V_{{peak}} = {div:g} \times {gain:g} = {ltx(pk)}\ \text{{V}}", rf"V_{{rms}} = \frac{{{ltx(pk)}}}{{\sqrt2}} = {ltx(rms)}\ \text{{V}}"],
+                  working=[r"V_{peak} = \text{divisions} \times \text{Y-gain}", rf"V_{{peak}} = {div:g} \times {gain:g} = {ltx(pk)}\ \text{{V}}", rf"V_{{rms}} = \frac{{{ltx(pk)}}}{{\sqrt2}} = {ltx(rms)}\ \text{{V}}"],
                   scaffold=[("Peak voltage (V)", pk, "V")])
     n, tb = pick(4, 5), pick(2.0, 5.0)
     T = n * tb * 1e-3
@@ -120,7 +120,7 @@ def car_battery(level="Higher"):
     I2 = E / (Rp + r)
     ex.on(CIRC).num(f"A second identical headlamp is switched on in parallel. Calculate the total external resistance.", Rp, "Ω",
                     wrong=[(2 * R, "The lamps are in PARALLEL."), (2 / R, "Invert 1/R_T.")],
-                    working=[rf"\frac1{{R_T}} = \frac1{{{R:g}}} + \frac1{{{R:g}}},\ R_T = {ltx(Rp)}\ \Omega"])
+                    working=[r"\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}", rf"\frac1{{R_T}} = \frac1{{{R:g}}} + \frac1{{{R:g}}},\ R_T = {ltx(Rp)}\ \Omega"])
     ex.on(IR).num("Calculate the power now dissipated in the internal resistance.", I2 ** 2 * r, "W",
                   wrong=[(I1 ** 2 * r, "Recalculate the current with the new external resistance."), (I2 * r, "P = I²r — square the current.")],
                   working=[rf"I = \frac{{{E:g}}}{{{ltx(Rp)} + {r:g}}} = {ltx(I2)}\ \text{{A}}", rf"P = I^2r = {ltx(I2 ** 2 * r)}\ \text{{W}}"],
@@ -233,7 +233,7 @@ def garden_lights(level="Higher"):
     Rt = Rb / n
     ex.on(CIRC).num(f"The array supplies {V:g} V to {n} branches in parallel, each with a combined (LED + resistor) resistance of {Rb} Ω. Calculate the total resistance.",
                     Rt, "Ω", wrong=[(n * Rb, "The branches are in PARALLEL."), (n / Rb, "Invert 1/R_T.")],
-                    working=[rf"\frac1{{R_T}} = {n} \times \frac1{{{Rb}}},\ R_T = {ltx(Rt)}\ \Omega"])
+                    working=[r"\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2} + \ldots", rf"\frac1{{R_T}} = {n} \times \frac1{{{Rb}}},\ R_T = {ltx(Rt)}\ \Omega"])
     P = V ** 2 / sig(Rt)
     ex.on(CIRC).num("Calculate the total power supplied.", P, "W",
                     wrong=[(V ** 2 / Rb, "Use the total resistance."), (V / sig(Rt), "That's the current.")],

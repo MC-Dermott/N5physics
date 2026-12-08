@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from core.engine.units import unit_names
 from core.db.client import get_supabase
 from core.auth.auth import change_username, reset_password, delete_student
-from core.ui.student_dashboard_ui import render_progress_heatmaps
+from core.ui.student_dashboard_ui import render_progress_heatmaps, render_written_marks
 
 
 def _fetch_all():
@@ -194,6 +194,7 @@ def render_teacher_report(_qualification=None):
     # ── Progress ──────────────────────────────────────────────────────────────
     st.subheader("Progress")
     render_progress_heatmaps(uid)
+    render_written_marks(uid)
 
     st.divider()
 

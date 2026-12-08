@@ -7,10 +7,12 @@ from core.engine.question_factory import generate_mixed_assignment
 from core.engine.session_manager import reset_test
 from core.ui.test_ui import render_active_question, render_review
 from core.ui.unit_assessment_ui import _topic_breakdown
+from core.ui.written_ui import SELF_MARK_NOTE
+from utils.scoring import score_of
 
 
 def render_mixed_assignment(assignment, user_id):
-    from core.db.tracker import save_test_result, save_test_question_attempt
+    from core.db.tracker import save_test_result, save_test_feedback
 
     test = st.session_state.test
     items = assignment["items"]
@@ -18,7 +20,7 @@ def render_mixed_assignment(assignment, user_id):
     if not test["questions"]:
         n = len(items)
         st.markdown(f"This assignment has **{n} question{'s' if n != 1 else ''}**, one on each topic below, in the "
-                    "style of the exam. Every part is marked automatically and a full review is shown at the end.")
+                    f"style of the exam. {SELF_MARK_NOTE} A full review is shown at the end.")
         st.markdown("\n".join(f"- {i['question_type']} · {i['topic']}" for i in items))
         if st.button("Start", type="primary", key="mixed_start"):
             reset_test()
@@ -29,16 +31,13 @@ def render_mixed_assignment(assignment, user_id):
     if test["complete"]:
         if not test.get("saved") and user_id:
             if not save_test_result(user_id, db.MIXED_KEY["qualification"], db.MIXED_KEY["topic"],
-                                    db.MIXED_KEY["question_type"], sum(test["results"]), len(test["results"]),
+                                    db.MIXED_KEY["question_type"], *score_of(test),
                                     assignment_id=assignment["id"], review_state=test):
                 st.error("Your score could not be saved, so it won't count towards the assignment. "
                          "Please tell your teacher.")
-            for result_type, distractor, q in test["feedback"]:
-                mistake = distractor.get("mistake") if result_type == "distractor" and distractor else None
-                save_test_question_attempt(user_id, items[0]["qualification"], q.topic, q.question_type,
-                                           result_type == "correct", mistake)
+            save_test_feedback(user_id, items[0]["qualification"], test["feedback"])
             test["saved"] = True
-        score, total = sum(test["results"]), len(test["results"])
+        score, total = score_of(test)
         st.markdown(f"## Result: {score} / {total}")
         st.markdown("### By topic")
         st.markdown("| Topic | Score | % |\n|---|---|---|\n" + "\n".join(

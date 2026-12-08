@@ -1,8 +1,10 @@
 """Explain questions: the pupil types an answer, then ticks the SQA marking points it includes."""
 import streamlit as st
 
+from core.db.tracker import save_practice_attempt
 
-def render_explain(questions, key):
+
+def render_explain(questions, key, user_id=None, qualification="", unit="", topic=""):
     from core.data.explain_questions import explain_score
 
     n = st.selectbox("Question", range(len(questions)),
@@ -28,4 +30,13 @@ def render_explain(questions, key):
     ticked = [st.checkbox(point, key=f"{k}_point{i}") for i, point in enumerate(q["points"])]
     if q["avoid"]:
         st.warning(f"Marking instructions: {q['avoid']}")
-    st.markdown(f"### Your mark: {explain_score(q, ticked)} / {marks}")
+    mark = explain_score(q, ticked)
+    st.markdown(f"### Your mark: {mark} / {marks}")
+    if not user_id:
+        return
+    if st.session_state.get(f"{k}_saved") == mark:
+        st.success("Mark saved.")
+    elif st.button("Save my mark", type="primary", key=f"{k}_save"):
+        save_practice_attempt(user_id, qualification, unit, topic, mark == marks, marks=mark, out_of=marks)
+        st.session_state[f"{k}_saved"] = mark
+        st.rerun()

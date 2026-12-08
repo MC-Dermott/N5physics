@@ -219,7 +219,7 @@ def laser_grating(level="Higher"):
                ("The grating focuses the light to a point.", "A maximum is due to waves meeting in phase.")])
     ex.num("Calculate the separation of the slits on the grating.", d, "m",
            wrong=[(N, "d is the distance between slits: 1 ÷ (lines per metre)."), (1 / N, "The lines are per millimetre — convert to metres.")],
-           working=[rf"d = \frac{{1 \times 10^{{-3}}}}{{{N}}} = {ltx(d)}\ \text{{m}}"])
+           working=[r"d = \frac{\text{length}}{\text{number of lines}}", rf"d = \frac{{1 \times 10^{{-3}}}}{{{N}}} = {ltx(d)}\ \text{{m}}"])
     th = math.degrees(math.asin(m * lam / d))
     ordinal = {2: "second", 3: "third"}[m]
     ex.num(f"Calculate the angle between the central maximum and the {ordinal} order maximum, in degrees.", th, "",
@@ -382,7 +382,7 @@ def gemstone(level="Higher"):
     a2 = math.degrees(math.asin(math.sin(math.radians(a1)) / n))
     ex.num(f"Light in air hits the surface of the {name} at an angle of incidence of {a1:g}°. Calculate the angle of refraction, in degrees.", a2, "",
            wrong=[(a1 / n, "Use n = sin θ₁ ÷ sin θ₂, with the sines of the angles.")],
-           working=[rf"\sin\theta_2 = \frac{{\sin {a1:g}^\circ}}{{{n}}}", rf"\theta_2 = {ltx(a2)}^\circ"])
+           working=[r"n = \frac{\sin\theta_1}{\sin\theta_2}", rf"\sin\theta_2 = \frac{{\sin {a1:g}^\circ}}{{{n}}}", rf"\theta_2 = {ltx(a2)}^\circ"])
     tc = math.degrees(math.asin(1 / n))
     ex.num(f"Calculate the critical angle for {name}, in degrees.", tc, "",
            wrong=[(1 / n, "That is sin θc — find the angle.")],

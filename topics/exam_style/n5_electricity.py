@@ -216,14 +216,14 @@ def car_lights(level="N5"):
         working=[rf"I = \frac{{P}}{{V}} = \frac{{{P1}}}{{12}} = {ltx(I1)}\ \text{{A}}"])
     ex.on("Circuit Rules").num(f"The {P2} W lamp is connected in parallel with the headlamp. Calculate the current from the battery.", I1 + I2, "A",
         wrong=[(I1, "In parallel, the branch currents ADD."), ((P1 + P2) / (2 * Vs), "Each lamp has the full 12 V.")],
-        working=[rf"I_2 = \frac{{{P2}}}{{12}} = {ltx(I2)}\ \text{{A}}", rf"I_s = {ltx(I1)} + {ltx(I2)} = {ltx(I1 + I2)}\ \text{{A}}"])
+        working=[r"P = IV", rf"I_2 = \frac{{{P2}}}{{12}} = {ltx(I2)}\ \text{{A}}", rf"I_s = {ltx(I1)} + {ltx(I2)} = {ltx(I1 + I2)}\ \text{{A}}"])
     R1, R2 = Vs / I1, Vs / I2
     ex.on("Ohm's Law").num("Calculate the resistance of the headlamp.", R1, "Ω",
         wrong=[(I1 / Vs, "R = V ÷ I.")], working=[rf"R = \frac{{V}}{{I}} = \frac{{12}}{{{ltx(I1)}}} = {ltx(R1)}\ \Omega"])
     Rt = _par(R1, R2)
     ex.on("Resistors").num("Calculate the total resistance of the two lamps in parallel.", Rt, "Ω",
         wrong=[(R1 + R2, "In parallel: 1/R_T = 1/R₁ + 1/R₂."), (1 / R1 + 1 / R2, "Invert at the end.")],
-        working=[rf"\frac{{1}}{{R_T}} = \frac{{1}}{{{ltx(R1)}}} + \frac{{1}}{{{ltx(R2)}}}", rf"R_T = {ltx(Rt)}\ \Omega"])
+        working=[r"\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}", rf"\frac{{1}}{{R_T}} = \frac{{1}}{{{ltx(R1)}}} + \frac{{1}}{{{ltx(R2)}}}", rf"R_T = {ltx(Rt)}\ \Omega"])
     ex.on("Circuits").choice("The smaller lamp fails. What happens to the headlamp?",
         "It stays lit at the same brightness — it still has the full 12 V across it.",
         [("It goes out.", "In parallel each lamp has its own path."), ("It gets brighter.", "Its voltage is unchanged."),
@@ -239,11 +239,11 @@ def thermostat(level="N5"):
     Rf, Rt, Vs = pick(1000, 2200, 4700), pick(1500, 2000, 3000, 5600), pick(6, 9, 12)
     Vout = Rf / (Rf + Rt) * Vs  # = I × Rf
     ex.on("Resistors").num(f"At 20 °C the thermistor's resistance is {Rt} Ω. Calculate the total resistance of the divider.", Rf + Rt, "Ω",
-        wrong=[(_par(Rf, Rt), "They are in SERIES — add them.")], working=[rf"R_T = {Rf} + {Rt} = {Rf + Rt}\ \Omega"])
+        wrong=[(_par(Rf, Rt), "They are in SERIES — add them.")], working=[r"R_T = R_1 + R_2", rf"R_T = {Rf} + {Rt} = {Rf + Rt}\ \Omega"])
     I = Vs / (Rf + Rt)
     ex.on("Ohm's Law").num("Calculate the current in the divider.", I, "A",
         wrong=[(Vs / Rf, "Use the TOTAL resistance."), ((Rf + Rt) / Vs, "I = V ÷ R.")],
-        working=[rf"I = \frac{{{Vs}}}{{{Rf + Rt}}} = {ltx(I)}\ \text{{A}}"])
+        working=[r"V = IR", rf"I = \frac{{{Vs}}}{{{Rf + Rt}}} = {ltx(I)}\ \text{{A}}"])
     ex.on("Potential Divider").num("Calculate the voltage across the fixed resistor.", Vout, "V",
         wrong=[(Rt / (Rf + Rt) * Vs, "That's across the thermistor."), (Vs / 2, "The voltage is shared according to the resistances — use V = IR with the current.")],
         working=[rf"V = IR = {ltx(I)} \times {Rf} = {ltx(Vout)}\ \text{{V}}"])
@@ -270,7 +270,7 @@ def series_investigation(level="N5"):
     RT = R1 + R2
     I = Vs / RT
     ex.on("Resistors").num("Calculate the total resistance of the circuit.", RT, "Ω",
-        wrong=[(_par(R1, R2), "In SERIES, just add the resistances.")], working=[rf"R_T = {R1} + {R2} = {RT}\ \Omega"])
+        wrong=[(_par(R1, R2), "In SERIES, just add the resistances.")], working=[r"R_T = R_1 + R_2", rf"R_T = {R1} + {R2} = {RT}\ \Omega"])
     ex.on("Ohm's Law").num("Calculate the current in the circuit.", I, "A",
         wrong=[(Vs / R1, "Use the total resistance."), (RT / Vs, "I = V ÷ R.")],
         working=[rf"I = \frac{{V}}{{R_T}} = \frac{{{Vs}}}{{{RT}}} = {ltx(I)}\ \text{{A}}"])
@@ -344,7 +344,7 @@ def two_switches(level="N5"):
         working=[rf"R_T = {ra} + {rb} = {r1}\ \Omega", rf"I = \frac{{V}}{{R_T}} = \frac{{{Vs}}}{{{r1}}} = {ltx(I1)}\ \text{{A}}"])
     ex.on("Resistors").num("S2 is now also closed. Determine the total resistance of the circuit.", r2, "Ω",
         wrong=[(r1, "S2 is closed — the second branch is in parallel with the first."), (ra + 2 * rb, "Parallel resistors do not simply add.")],
-        working=[rf"\frac{{1}}{{R_P}} = \frac{{1}}{{{rb}}} + \frac{{1}}{{{rb}}} \Rightarrow R_P = {ltx(rp)}\ \Omega", rf"R_T = {ra} + {ltx(rp)} = {ltx(r2)}\ \Omega"])
+        working=[r"\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2}", rf"\frac{{1}}{{R_P}} = \frac{{1}}{{{rb}}} + \frac{{1}}{{{rb}}} \Rightarrow R_P = {ltx(rp)}\ \Omega", rf"R_T = {ra} + {ltx(rp)} = {ltx(r2)}\ \Omega"])
     ex.on("Circuit Rules").choice("State how the ammeter reading now compares with the value when only S1 was closed.",
         "Greater, because the total resistance of the circuit is less.",
         [("Greater, because the resistance is less.", "Say it is the TOTAL resistance of the circuit that has decreased (course report 2023)."),

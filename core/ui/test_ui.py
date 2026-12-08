@@ -5,12 +5,15 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from core.engine.session_manager import reset_test
-from core.ui.feedback_ui import check_answer, render_diagram, render_feedback, render_working
+from core.ui.feedback_ui import check_answer, render_diagram, render_feedback, render_working, is_calculation
 from core.ui.graph_mcq_ui import render_main_graph, render_option_grid
 from utils.answer_format import format_answer
 from utils.diagrams import diagram_markdown as question_diagram_markdown
 from utils.notes import format_math
 from core.ui.test_nav import GO_BACK_HINT, nav_buttons, refill
+from core.ui.written_ui import SELF_MARK_NOTE, written_test_response
+from utils.scoring import item_marks, score_of
+from utils.written import WRITTEN, is_written
 
 _GAME_HTML_PATH = Path(__file__).parent / "assets" / "geometry_dash.html"
 _game_html_cache = None
@@ -25,7 +28,7 @@ def _load_game_html():
 
 def render_test(topic, question_type, qualification, generate_fn, user_id=None, example=None,
                 num_questions=5, exam_style=False, assignment_id=None, mixed=False):
-    from core.db.tracker import save_test_result, save_test_question_attempt
+    from core.db.tracker import save_test_result, save_test_feedback
 
     test = st.session_state.test
 
@@ -39,13 +42,14 @@ def render_test(topic, question_type, qualification, generate_fn, user_id=None, 
             st.markdown(
                 f"You will be given **{num_questions} exam-style questions** from across *{topic}*, "
                 "each with several parts that draw on different topics, like an SQA paper. "
-                "Every part is marked automatically. "
+                f"Calculations are marked automatically. {SELF_MARK_NOTE} "
                 "A summary with feedback is shown at the end."
             )
         else:
             st.markdown(
                 f"You will be given **{num_questions} questions** on *{question_type}*. "
-                "Each question is marked automatically. A summary with feedback is shown at the end."
+                f"Questions are marked automatically. {SELF_MARK_NOTE} "
+                "A summary with feedback is shown at the end."
             )
         if st.button("Start Test", type="primary"):
             reset_test()
@@ -60,21 +64,12 @@ def render_test(topic, question_type, qualification, generate_fn, user_id=None, 
     # --- Summary screen ---
     if test["complete"]:
         if not test.get("saved") and user_id:
-            total = len(test["results"])
             if not save_test_result(user_id, qualification, topic, question_type,
-                                    sum(test["results"]), total, assignment_id=assignment_id,
+                                    *score_of(test), assignment_id=assignment_id,
                                     review_state=test) and assignment_id:
                 st.error("Your score could not be saved, so it won't count towards the assignment. "
                          "Please tell your teacher.")
-            # Save per-question results with mistake text
-            for result_type, distractor, q in test["feedback"]:
-                correct = result_type == "correct"
-                mistake = None
-                if result_type == "distractor" and distractor:
-                    mistake = distractor.get("mistake")
-                save_test_question_attempt(
-                    user_id, qualification, q.topic, q.question_type, correct, mistake
-                )
+            save_test_feedback(user_id, qualification, test["feedback"])
             test["saved"] = True
         if test["results"] and all(test["results"]) and "game_unlock_time" not in test:
             test["game_unlock_time"] = time.time()
@@ -153,6 +148,8 @@ def _answer_widgets(q, key, saved):
     (display_answer, result_type, distractor, q, raw_inputs), or None if no option is chosen."""
     raw = saved[4] if saved else {}
     q_type = q.metadata.get("type")
+    if q_type == WRITTEN:
+        return written_test_response(q, key, saved)
     if q_type in ("classification", "graph_mcq"):
         options = q.metadata.get("options", [q.correct_answer] + [d["value"] for d in q.distractors])
         radio_key = f"test_radio_{key}"
@@ -182,6 +179,12 @@ def _answer_widgets(q, key, saved):
     return display_answer, result, distractor, q, {"answer": answer, "unit": unit_input}
 
 
+def _not_ready(q):
+    if is_written(q):
+        return "Show the mark scheme and give yourself a mark before submitting."
+    return "Please select an answer before submitting."
+
+
 def _render_single_test(test, idx, question):
     st.markdown(question.question_text)
     render_diagram(question)
@@ -197,7 +200,7 @@ def _render_single_test(test, idx, question):
     response = _answer_widgets(question, str(idx), saved)
     back, submit = nav_buttons(f"test_{idx}", idx > 0)
     if submit and response is None:
-        st.warning("Please select an answer before submitting.")
+        st.warning(_not_ready(question))
         return
     if back or submit:
         # going back keeps whatever was entered, but doesn't record a blank as an answer
@@ -240,7 +243,7 @@ def _render_scenario_test(test, idx, question):
     response = _answer_widgets(part, f"{idx}_p{part_idx}", answers[part_idx])
     back, submit = nav_buttons(f"test_{idx}_p{part_idx}", idx > 0 or part_idx > 0)
     if submit and response is None:
-        st.warning("Please select an answer before submitting.")
+        st.warning(_not_ready(part))
         return
     if response is not None and (submit or response[0]):
         answers[part_idx] = response
@@ -297,17 +300,16 @@ def _render_game_reward(test):
 
 
 def _render_summary(test):
-    score = sum(test["results"])
-    total = len(test["results"])
+    score, total = score_of(test)
 
     st.markdown(f"## Result: {score} / {total}")
     if score == total:
         st.success("Perfect score! Excellent work!")
         _render_game_reward(test)
     elif score >= total * 0.6:
-        st.info(f"Good effort — {score} out of {total} correct.")
+        st.info(f"Good effort — {score} out of {total} marks.")
     else:
-        st.warning(f"{score} out of {total} correct. Keep practising!")
+        st.warning(f"{score} out of {total} marks. Keep practising!")
 
     render_review(test)
 
@@ -340,6 +342,15 @@ def render_review(test, only_wrong=False):
             render_diagram(q_ref)
             qline = ""
 
+        if is_written(q_ref):
+            got, out_of = item_marks(result_type, distractor, q_ref)
+            with st.container(border=True):
+                (st.success if correct else st.warning)(
+                    f"{qline}Self-marked: **{got} / {out_of}**  \nAnswer written: {answer or '(blank)'}")
+                with st.expander("📖 Mark scheme"):
+                    st.markdown("\n".join(f"- **(1)** {p}" for p in q_ref.metadata["points"]))
+            continue
+
         correct_str = format_answer(q_ref)
         if correct:
             st.success(f"{qline}Your answer: **{answer}** ✅")
@@ -352,7 +363,7 @@ def render_review(test, only_wrong=False):
                 )
                 if q_ref.working:
                     with st.expander("📖 Worked Solution"):
-                        render_working(q_ref.working)
+                        render_working(q_ref.working, marks=is_calculation(q_ref))
         else:
             with st.container(border=True):
                 st.error(
@@ -365,6 +376,6 @@ def render_review(test, only_wrong=False):
                 working = (distractor or {}).get("working") or q_ref.working
                 if working:
                     with st.expander("📖 Worked Solution"):
-                        render_working(working)
+                        render_working(working, marks=is_calculation(q_ref))
 
     st.markdown("---")

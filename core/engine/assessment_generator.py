@@ -1,5 +1,7 @@
 import random
 
+from utils.written import is_explain
+
 from topics.electricity_and_energy.electrical_power import generate_electrical_power
 from topics.electricity_and_energy.efficiency import generate_efficiency
 from topics.electricity_and_energy.knowledge import (
@@ -100,5 +102,7 @@ def generate_assessment(unit):
     questions = []
     for gen_fn, _label in recipe:
         q = gen_fn(level="N4")
+        while is_explain(q):        # this assessment is marked automatically, so no written questions
+            q = gen_fn(level="N4")
         questions.append(q)
     return questions

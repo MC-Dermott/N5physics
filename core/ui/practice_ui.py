@@ -4,6 +4,8 @@ from core.ui.feedback_ui import check_answer, render_diagram, render_feedback, r
 from core.ui.scaffold_ui import render_scaffold, render_widget
 from core.ui.graph_mcq_ui import render_main_graph, render_option_grid, render_correct_option
 from core.db.tracker import save_practice_attempt
+from core.ui.written_ui import render_written_practice
+from utils.written import WRITTEN
 from core.data.examples import (
     example_for_question, format_example, get_canonical_question, notes_for,
 )
@@ -59,6 +61,11 @@ def _render_single(question, user_id, qualification):
     st.write("")
 
     q_type = question.metadata.get("type")
+    if q_type == WRITTEN:
+        if question.metadata.get("main_figure") is not None:
+            render_main_graph(question)
+        render_written_practice(question, str(question.qid), submitted_key, user_id, qualification)
+        return
     is_classification = q_type == "classification"
     is_graph_mcq = q_type == "graph_mcq"
 
@@ -162,14 +169,18 @@ def _render_scenario(question, user_id, qualification):
 
         # Only show a part's own notes if they add something the general notes
         # above didn't already cover — never repeat the same content twice.
-        if not_submitted and unlocked and not is_explain:
+        if not_submitted and unlocked and not is_explain and part_type != WRITTEN:
             extra_notes = part.notes if part.notes and part.notes != general_notes else ""
             if extra_notes:
                 _render_notes(part, label="📎 Additional notes for this part")
 
         st.markdown(f"**Part {i + 1}:** {part.question_text}")
 
-        if not_submitted:
+        if part_type == WRITTEN:
+            if unlocked:
+                render_written_practice(part, f"{question.qid}_part{i}", part_submitted_key, user_id,
+                                        qualification)
+        elif not_submitted:
             if unlocked:
                 if is_explain:
                     _render_explain_part(question, i, part_submitted_key)

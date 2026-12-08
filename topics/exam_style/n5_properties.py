@@ -98,7 +98,7 @@ def bike_tyre(level="N5"):
     ex.on("Gas Laws").num(f"The tyre pressure is {p1} kPa at {T1c} °C. On a hot day the air inside reaches {T2c} °C. Calculate the new pressure "
         f"(the volume is constant).", p2, "kPa",
         wrong=[(p1 * T2c / T1c, "Use kelvin temperatures."), (p1 * (T1c + 273) / (T2c + 273), "Heating increases the pressure.")],
-        working=[rf"p_2 = {p1} \times \frac{{{T2c + 273}}}{{{T1c + 273}}} = {ltx(p2)}\ \text{{kPa}}"])
+        working=[r"\frac{p_1}{T_1} = \frac{p_2}{T_2}", rf"p_2 = {p1} \times \frac{{{T2c + 273}}}{{{T1c + 273}}} = {ltx(p2)}\ \text{{kPa}}"])
     V1, V2 = random.choice([(300, 100), (240, 80), (450, 150), (200, 50)])
     ex.on("Gas Laws").num(f"A pump squeezes {V1} cm³ of air at 100 kPa into {V2} cm³ at constant temperature. Calculate the new pressure.",
         100 * V1 / V2, "kPa", wrong=[(100 * V2 / V1, "Smaller volume → HIGHER pressure: p₂ = p₁V₁ ÷ V₂.")],
