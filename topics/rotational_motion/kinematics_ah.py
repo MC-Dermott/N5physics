@@ -99,4 +99,7 @@ def gen_graphs(level="AH"):
                 wrong=[(whole, "That is the displacement from t = 0. Subtract the value at the lower limit."),
                        ((v1 + v2) / 2 * (t2 - t1),
                         "The graph is a curve, so a trapezium is only an approximation. Integrate between the limits.")],
+                scaffold=[(f"What is the integral worth at the upper limit, t = {t2} s?", whole, "m"),
+                          (f"What is it worth at the lower limit, t = {t1} s?", k * t1**3 / 3 + m * t1**2 / 2, "m"),
+                          ("What is the displacement between the limits?", area, "m")],
                 notes=NOTES)

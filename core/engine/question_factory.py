@@ -252,6 +252,7 @@ from topics.electricity_and_energy.knowledge        import (
 from topics.exam_style.base import EXAM_STYLE
 from core.engine.units import unit_entries
 from utils.diagrams import with_diagram
+from utils.ah_hints import with_hints
 from utils.light_gate_diagram import light_gate_diagram
 from topics.exam_style import (
     n5_dynamics, n5_electricity, n5_radiation, n5_waves, n5_properties, n5_space,
@@ -998,6 +999,21 @@ for _unit in ("Particles", "Waves"):
 _standard_model = QUAL_REGISTRY["Crash Higher"]["Particles"]["Standard Model"]
 for _style, _fn in _standard_model.items():
     _standard_model[_style] = _in_unit(_fn, "Particles")
+
+
+# ── Advanced Higher hints ─────────────────────────────────────────────────────
+# Every AH drill question and exam-style part gets a hint (utils/ah_hints.py). Definitions
+# and Skills questions are recall or have their method in the notes, so they get none.
+for _unit, _topics in QUAL_REGISTRY["Advanced Higher"].items():
+    if _unit == "Skills":
+        continue
+    for _topic, _entry in _topics.items():
+        if _topic == "Definitions":
+            continue
+        if isinstance(_entry, dict):
+            _topics[_topic] = {_style: with_hints(_fn) for _style, _fn in _entry.items()}
+        else:
+            _topics[_topic] = with_hints(_entry)
 
 
 # ── Light-gate set-up diagrams ──────────────────────────────────────────────

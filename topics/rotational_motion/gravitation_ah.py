@@ -68,6 +68,7 @@ def gen_satellites(level="AH"):
                 [rf"T = {days:g} \times 86400 = {ltx(days*86400)}\ \mathrm{{s}}",
                  r"\frac{GMm}{r^2} = mr\left(\frac{2\pi}{T}\right)^2",
                  rf"M = \frac{{4\pi^2 r^3}}{{GT^2}} = {ltx(ans)}\ \mathrm{{kg}}"],
+                scaffold=[("What is the period in seconds?", days * 86400, "s"), ("What is the mass of the planet?", ans, "kg")],
                 wrong=[(4 * math.pi**2 * rm**3 / (G * days**2), "Convert the period from days to seconds.")], notes=NOTES)
 
 

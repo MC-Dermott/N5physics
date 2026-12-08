@@ -152,12 +152,14 @@ def gen_luminosity(level="AH"):
         return calc(QT_S, f"A star of radius {fmt(r)} m has a luminosity of {fmt(lg)} W. Calculate its surface "
                           f"temperature.", ans, "K",
                     [r"L = 4\pi r^2\sigma T^4", rf"T^4 = {ltx(ans**4)}\ \mathrm{{K^4}}", rf"T = {ltx(ans)}\ \mathrm{{K}}"],
-                    wrong=[(math.sqrt(ans**4), "Take the fourth root, not the square root.")], notes=NOTES_S)
+                    wrong=[(math.sqrt(ans**4), "Take the fourth root, not the square root.")],
+                    scaffold=[("What is T⁴?", ans**4), ("What is the temperature?", ans, "K")], notes=NOTES_S)
     ans = math.sqrt(lg / (4 * math.pi * SIGMA * Tk**4))
     return calc(QT_S, f"A star with surface temperature {Tk} K has a luminosity of {fmt(lg)} W. Calculate its radius.",
                 ans, "m",
                 [r"L = 4\pi r^2\sigma T^4", rf"r^2 = {ltx(ans**2)}\ \mathrm{{m^2}}", rf"r = {ltx(ans)}\ \mathrm{{m}}"],
-                wrong=[(ans**2, "That is r² — take the square root.")], notes=NOTES_S)
+                wrong=[(ans**2, "That is r² — take the square root.")],
+                scaffold=[("What is r²?", ans**2, "m²"), ("What is the radius?", ans, "m")], notes=NOTES_S)
 
 
 _EXPLAIN_S = [

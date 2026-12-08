@@ -29,9 +29,17 @@ def render_widget(question):
 def render_scaffold(question, suffix=""):
     if not question.scaffold:
         return
-    with st.expander("🔍 Step-by-step scaffold"):
+    hints = sum(1 for step in question.scaffold if step.get("hint"))
+    title = ("💡 Hint" if hints == len(question.scaffold)
+             else "💡 Hint and step-by-step scaffold" if hints else "🔍 Step-by-step scaffold")
+    with st.expander(title):
+        number = 0
         for i, step in enumerate(question.scaffold):
-            st.markdown(f"**Step {i + 1}:** {step['prompt']}")
+            if step.get("hint"):
+                st.markdown(f"💡 **Hint:** {step['prompt']}")
+            else:
+                number += 1
+                st.markdown(f"**Step {number}:** {step['prompt']}")
 
             if step.get("svg"):
                 st.image(step["svg"], width=320)       # e.g. an example free body diagram
