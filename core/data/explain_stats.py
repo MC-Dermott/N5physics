@@ -32,7 +32,7 @@ EXPLAIN_STATS = {
     ('National 5', 'Radiation', 'Half-Life, Fission and Fusion'): {"core": 13, "explain": 8, "justify": 2, "describe": 3, "papers_with": 10, "papers": 12, "last5": 6, "open_ended": 1},
     ('National 5', 'Space', 'Space Exploration'): {"core": 13, "explain": 7, "justify": 5, "describe": 1, "papers_with": 6, "papers": 12, "last5": 10, "open_ended": 6},
     ('National 5', 'Properties', 'Gas Laws'): {"core": 12, "explain": 9, "justify": 1, "describe": 2, "papers_with": 9, "papers": 12, "last5": 6, "open_ended": 0},
-    ('National 5', 'Electricity', 'Potential Divider / Transistor Switches'): {"core": 11, "explain": 8, "justify": 2, "describe": 1, "papers_with": 7, "papers": 12, "last5": 6, "open_ended": 0},
+    ('National 5', 'Electricity', 'Transistor Switches'): {"core": 11, "explain": 8, "justify": 2, "describe": 1, "papers_with": 7, "papers": 12, "last5": 6, "open_ended": 0},
     ('National 5', 'Electricity', 'Circuit Rules'): {"core": 9, "explain": 0, "justify": 9, "describe": 0, "papers_with": 6, "papers": 12, "last5": 3, "open_ended": 0},
     ('National 5', 'Dynamics', 'Forces'): {"core": 8, "explain": 4, "justify": 1, "describe": 3, "papers_with": 6, "papers": 12, "last5": 3, "open_ended": 4},
     ('National 5', 'Radiation', 'Nuclear Radiation and Dosimetry'): {"core": 8, "explain": 6, "justify": 2, "describe": 0, "papers_with": 7, "papers": 12, "last5": 4, "open_ended": 2},
@@ -52,7 +52,13 @@ EXPLAIN_STATS = {
     ('National 5', 'Waves', 'Electromagnetic Spectrum'): {"core": 1, "explain": 0, "justify": 1, "describe": 0, "papers_with": 1, "papers": 12, "last5": 1, "open_ended": 1},
 }
 
-_ALIASES = {("Higher", "Our Dynamic Universe (Part 1)", "Graphs of Motion"): ("Higher", "Our Dynamic Universe (Part 1)", "Equations of Motion")}
+_ALIASES = {
+    ("Higher", "Our Dynamic Universe (Part 1)", "Graphs of Motion"): ("Higher", "Our Dynamic Universe (Part 1)", "Equations of Motion"),
+    # N5 app topics that the exam statistics count under one course topic
+    ("National 5", "Radiation", "Half-Life"): ("National 5", "Radiation", "Half-Life, Fission and Fusion"),
+    ("National 5", "Electricity", "Power and Fuses"): ("National 5", "Electricity", "Electrical Power"),
+    ("National 5", "Electricity", "Resistance of a Wire"): ("National 5", "Electricity", "Ohm's Law"),
+}
 
 def explain_stats_caption(qualification, unit, topic):
     """One line for pupils/teachers on how often this topic is asked as an explain-type question, or "" if unknown."""

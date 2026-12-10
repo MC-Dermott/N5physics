@@ -264,7 +264,7 @@ elif qualification == "Advanced Higher":
 else:
     mode_options = ["Practice", MIXED_PRACTICE, "Test", "Past Paper Questions"]
 
-if qualification in ("Higher", "Advanced Higher") and has_explain_bank(qualification):
+if qualification in ("National 5", "Higher", "Advanced Higher") and has_explain_bank(qualification):
     mode_options.insert(mode_options.index("Test") + 1, EXPLAIN_TEST)
 
 goto = st.session_state.pop("revision_goto", None)      # set by the Revision Guide's "Practise" buttons

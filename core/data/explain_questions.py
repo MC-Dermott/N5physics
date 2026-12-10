@@ -423,9 +423,12 @@ EXPLAIN_QUESTIONS = {
 
 
 def get_explain_questions(qualification, unit, topic):
-    """The explain questions for a topic (Higher and Advanced Higher)."""
+    """The explain questions for a topic (National 5, Higher and Advanced Higher)."""
     if qualification == "Advanced Higher":
         return AH_EXPLAIN.get((unit, topic), [])
+    if qualification == "National 5":
+        from core.data.explain_questions_n5 import EXPLAIN_QUESTIONS_N5
+        return EXPLAIN_QUESTIONS_N5.get((unit, topic), [])
     if qualification != "Higher":
         return []
     return EXPLAIN_QUESTIONS.get((unit, topic), [])
