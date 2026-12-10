@@ -121,6 +121,20 @@ _SPACE = [
 _COSMOLOGY_2 = []  # Cosmology lives in explain_questions_n5_pom_waves.py
 
 _NUCLEAR_RADIATION = [
+    _q("2023 Section 2 Q13(a)",
+       "An experiment investigates the radiation emitted from different radioactive sources. Different absorbing "
+       "materials are placed in turn between the source and a Geiger-M\u00fcller tube and the count rate is found, as "
+       "in the table. One of the sources emits beta radiation only, one emits gamma radiation only, and one emits "
+       "both alpha and gamma radiation.",
+       "State which source, X, Y or Z, emits both alpha and gamma radiation. Justify your answer.",
+       ["Source Y.",
+        "A sheet of paper absorbs alpha radiation (the count rate for Y drops from 823 to 350).",
+        "Lead (8 mm) reduces the count rate further because it absorbs some gamma radiation, which penetrates the "
+        "paper and aluminium."],
+       avoid="Must have the correct source or no marks. The justification can also be given by explaining why it "
+             "cannot be X or Z (one mark for each source explained correctly). The absorber must be linked with the "
+             "type of radiation; '8 mm of lead absorbs all gamma' is not accepted.",
+       gate=True, image="n5/2023_q13a_absorbers.png"),
     _q("2014 Section 2 Q8(b)",
        "An airport worker passes suitcases through an X-ray machine. X-rays can cause ionisation.",
        "Explain what is meant by ionisation.",
@@ -212,6 +226,19 @@ _NUCLEAR_RADIATION = [
 ]
 
 _HALF_LIFE = [
+    _q("2015 Section 2 Q6(b)(i)",
+       "A paper mill uses a radioactive source to monitor the thickness of paper. Paper passes between rollers, with "
+       "the source above it and a Geiger-M\u00fcller tube and counter below it. Radiation passing through the paper "
+       "is detected by the Geiger-M\u00fcller tube. The source must have a half-life that allows the system to run "
+       "continuously. The sources available are: W (600 years, alpha), X (50 years, beta), Y (4 hours, beta) and "
+       "Z (350 years, gamma).",
+       "State which radioactive source should be used. You must explain your answer.",
+       ["Source X.",
+        "A beta source is required (alpha would be absorbed by the paper; gamma would pass straight through).",
+        "It has a long half-life (Y\u2019s half-life is too short, so the count rate would not stay steady)."],
+       avoid="The first mark can only be awarded if an explanation is attempted. If X is not chosen, no marks. "
+             "Explaining why each of the other three sources should not be used is also accepted.",
+       gate=True, image="n5/2015_q6b_paper_mill.png"),
     _q("2018 Section 2 Q12(b)",
        "A tritium torch contains a sealed glass capsule of radioactive tritium gas. Beta particles emitted by the "
        "gas are absorbed by a coating on the inside of the capsule, which then emits visible light. The half-life "

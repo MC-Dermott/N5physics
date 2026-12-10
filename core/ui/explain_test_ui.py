@@ -3,6 +3,7 @@ mark them against the marking points. Can be limited to the topics the papers as
 import random
 
 import streamlit as st
+from core.data.explain_questions_common import show_question_image
 
 from core.data.explain_questions import explain_score, get_explain_questions
 from core.data.explain_tags import frequency, is_common, tag_for
@@ -104,6 +105,7 @@ def _answer_screen(state, qualification):
     tag = tag_for(qualification, u, t)
     st.caption(f"{t}" + (f"  ·  {tag}" if tag else ""))
     st.info(q["context"])
+    show_question_image(st, q)
     marks = len(q["points"])
     st.markdown(f"**{q['question']}** ({marks} mark{'s' if marks != 1 else ''})")
     text = st.text_area("Your answer:", value=state["answers"].get(i, ""), key=f"et_ans_{i}", height=140)

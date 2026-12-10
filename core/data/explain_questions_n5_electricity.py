@@ -198,6 +198,17 @@ _CIRCUIT_RULES = [
 ]
 
 _TRANSISTOR_SWITCHES = [
+    _q("Specimen Section 2 Q6(b)(iii)",
+       "An automatic window blind closes when the light level outside gets too high. A 12 V supply is connected across "
+       "a light dependent resistor (LDR) in series with a variable resistor R; the MOSFET switches on the motor when "
+       "the voltage across R reaches 2.4 V. The graph shows how the resistance of the LDR varies with light level. "
+       "R is set at 600 \u03a9.",
+       "State whether or not the blinds will close when the light level is 70 units. Justify your answer.",
+       ["The blinds will not close.",
+        "The voltage across R is insufficient to switch the MOSFET on (at 70 units the LDR is about 3000 \u03a9, "
+        "so R has 600/3600 \u00d7 12 = 2.0 V, which is less than 2.4 V)."],
+       avoid="A calculation of the voltage across R is accepted as the justification.",
+       gate=True, image="n5/spec_q6b_ldr_graph.png"),
     _q("2014 Section 2 Q2(b)(i)",
        "A thermistor is used as a temperature sensor in a circuit that controls the temperature of water in a tank. "
        "A 5.0 V supply is connected across a variable resistor R in series with the thermistor; the voltage across "
@@ -264,7 +275,8 @@ _TRANSISTOR_SWITCHES = [
        "Explain how this circuit works to close the blind.",
        ["The light level increases and the resistance of the LDR decreases.",
         "The voltage across R increases.",
-        "The MOSFET switches the motor on."]),
+        "The MOSFET switches the motor on."],
+       image="n5/spec_q6a_blind_circuit.png"),
     _q("2022 Section 2 Q7(c)(ii)",
        "A dehumidifier extracts water from the air around it. A control circuit has a moisture sensor in series with "
        "a variable resistor, with the voltage across the variable resistor controlling a transistor that switches on "

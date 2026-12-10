@@ -1,5 +1,6 @@
 """Explain questions: the pupil types an answer, then ticks the SQA marking points it includes."""
 import streamlit as st
+from core.data.explain_questions_common import show_question_image
 
 from core.db.tracker import save_practice_attempt
 
@@ -21,6 +22,7 @@ def render_explain(questions, key, user_id=None, qualification="", unit="", topi
     marks = len(q["points"])
 
     st.info(q["context"])
+    show_question_image(st, q)
     st.markdown(f"**{q['question']}** ({marks} mark{'s' if marks != 1 else ''})")
     answer = st.text_area("Your answer:", key=f"{k}_answer")
 
