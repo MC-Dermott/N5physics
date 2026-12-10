@@ -6,7 +6,11 @@ from core.db.tracker import save_practice_attempt
 
 def render_explain(questions, key, user_id=None, qualification="", unit="", topic=""):
     from core.data.explain_questions import explain_score
+    from core.data.explain_stats import explain_stats_caption
 
+    caption = explain_stats_caption(qualification, unit, topic)
+    if caption:
+        st.caption(f"📊 {caption}")
     n = st.selectbox("Question", range(len(questions)),
                      format_func=lambda i: f"{i + 1}. {questions[i]['source']}", key=f"explain_pick_{key}")
     q, k = questions[n], f"explain_{key}_{n}"
