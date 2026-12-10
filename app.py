@@ -26,6 +26,8 @@ from core.ui.revision_guide_ui import render_revision_guide
 from core.data.backgrounds import get_background_videos
 from core.data.explain_questions import get_explain_questions
 from core.ui.explain_ui import render_explain
+from core.ui.explain_test_ui import render_explain_test, reset_explain_test, has_explain_bank, EXPLAIN_TEST
+from core.data.explain_tags import labelled
 from core.data.examples import get_examples, get_canonical_question, notes_for, format_example
 from utils.notes import format_math
 
@@ -262,6 +264,9 @@ elif qualification == "Advanced Higher":
 else:
     mode_options = ["Practice", MIXED_PRACTICE, "Test", "Past Paper Questions"]
 
+if qualification in ("Higher", "Advanced Higher") and has_explain_bank(qualification):
+    mode_options.insert(mode_options.index("Test") + 1, EXPLAIN_TEST)
+
 goto = st.session_state.pop("revision_goto", None)      # set by the Revision Guide's "Practise" buttons
 if goto:      # a guide made before a unit was split still has the old unit name
     goto["unit"] = current_unit(QUAL_REGISTRY, qualification, goto["unit"], goto["question_type"])
@@ -277,6 +282,7 @@ if st.session_state.get("mode") != mode:
     reset_test()
     reset_assessment()
     reset_past_paper_quiz()
+    reset_explain_test()
     st.session_state.quiz = {"current_question": None}
     st.session_state.pop("past_paper_current", None)
     st.session_state.pop("past_paper_revealed", None)
@@ -312,6 +318,7 @@ topic  = st.selectbox("Unit", topics, key=f"unit_{qualification}")
 
 if st.session_state.get("last_topic") != topic:
     st.session_state.last_topic = topic
+    reset_explain_test()
     reset_test()
     reset_assessment()
     reset_past_paper_quiz()
@@ -333,6 +340,13 @@ if mode == "Practice Assessment":
 if mode == "Past Paper Quiz":
     st.divider()
     render_past_paper_quiz(topic, qualification, user_id=user_id)
+    st.stop()
+
+# ── Explain Test (unit or whole course; Higher & Advanced Higher) ─────────────
+
+if mode == EXPLAIN_TEST:
+    st.divider()
+    render_explain_test(topic, qualification, user_id=user_id)
     st.stop()
 
 # ── Unit Assessment (unit-level exam-style questions, N5 & Higher) ────────────
@@ -359,7 +373,7 @@ if not question_types:
 
 if mode == "Test":
     selected_types = st.multiselect(
-        "Topics (pick one or more)", question_types, default=question_types[:1],
+        "Topics (pick one or more)", question_types, default=question_types[:1], format_func=labelled(qualification, topic),
         key=f"test_topics_{qualification}_{topic}",
     )
     if not selected_types:
@@ -371,7 +385,8 @@ if mode == "Test":
     question_type = selected_types[0] if len(selected_types) == 1 else " + ".join(selected_types)
 else:
     selected_types = None
-    question_type = st.selectbox("Topic", question_types, key=f"qtype_{qualification}_{topic}")
+    question_type = st.selectbox("Topic", question_types, key=f"qtype_{qualification}_{topic}",
+                                 format_func=labelled(qualification, topic))
 
 if st.session_state.get("last_question_type") != question_type:
     st.session_state.last_question_type = question_type

@@ -8,7 +8,11 @@ def render_explain(questions, key, user_id=None, qualification="", unit="", topi
     from core.data.explain_questions import explain_score
     from core.data.explain_stats import explain_stats_caption
 
+    from core.data.explain_tags import tag_for
     caption = explain_stats_caption(qualification, unit, topic)
+    tag = tag_for(qualification, unit, topic)
+    if tag:
+        st.markdown(f"**{tag}**")
     if caption:
         st.caption(f"📊 {caption}")
     n = st.selectbox("Question", range(len(questions)),
