@@ -373,6 +373,12 @@ QUAL_REGISTRY = {
                 "Explaining Diffraction":               s3w.gen_diffraction_explain,
                 "Wavelength Then Gap Size":             s3w.gen_diffraction_gap_from_wavelength,
             },
+            "Wave Graphs": {
+                "Amplitude from a Graph":   s3w.gen_amplitude_from_graph,
+                "Wavelength from a Graph":  s3w.gen_wavelength_from_graph,
+                "Frequency from a Graph":   s3w.gen_frequency_from_graph,
+                "Reading a Line Graph":     s3w.gen_read_line_graph,
+            },
             "Definitions":        s3_waves_definitions,
         },
         "Skills": {

@@ -6,6 +6,8 @@ chosen so the answer is clean (no unit prefixes, no e-notation)."""
 import math
 import random
 
+import plotly.graph_objects as go
+
 from core.models.question_model import PhysicsQuestion
 from utils.make_question import make_question
 from utils.notes import NOTES
@@ -651,3 +653,79 @@ def gen_echo_concept(level="S3"):
 
 def generate_echoes_s3(level="S3"):
     return random.choice([gen_echo_distance, gen_echo_speed, gen_echo_time, gen_echo_concept])(level)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# Wave Graphs   (reading wave graphs and line graphs, as in the S3 Waves assessment)
+# ═════════════════════════════════════════════════════════════════════════════
+def _graph(xs, ys, xlab, ylab, dx, dy, markers=False):
+    fig = go.Figure(go.Scatter(x=xs, y=ys, mode="lines+markers" if markers else "lines",
+                               line=dict(color="#1f4e8c", width=3), hoverinfo="skip"))
+    fig.update_xaxes(title_text=xlab, dtick=dx, showgrid=True, gridcolor="rgba(0,0,0,0.15)", zeroline=True, fixedrange=True)
+    fig.update_yaxes(title_text=ylab, dtick=dy, showgrid=True, gridcolor="rgba(0,0,0,0.15)", zeroline=True, fixedrange=True)
+    fig.update_layout(height=320, showlegend=False, margin=dict(l=45, r=15, t=15, b=40),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    return fig
+
+
+def _sine(amp, repeat, n):
+    xs = [round(n * repeat * i / (n * 80), 5) for i in range(n * 80 + 1)]
+    return xs, [round(amp * math.sin(2 * math.pi * x / repeat), 5) for x in xs]
+
+
+def gen_amplitude_from_graph(level="S3"):
+    A, wl = random.choice([0.5, 1, 1.5, 2, 3]), random.choice([4, 6, 8, 12])
+    working = [{"type": "text", "content": "Amplitude is measured from the middle (rest) line to a crest."},
+               _lt(rf"A = {_n(A)}\ \mathrm{{m}}")]
+    q = _numeric("The graph shows water waves at one instant.\n\nWhat is the amplitude of the waves?", A,
+                 [(2 * A, "That is the crest-to-trough height. The amplitude is only half of it."),
+                  (wl, "That is the wavelength, read along the distance axis.")], "m", working, "Wave Graphs")
+    q.metadata["main_figure"] = _graph(*_sine(A, wl, 3), "Distance (m)", "Height of water (m)", wl / 4, A / 2)
+    return q
+
+
+def gen_wavelength_from_graph(level="S3"):
+    A, wl, n = random.choice([0.5, 1, 1.5, 2]), random.choice([4, 6, 8, 12, 20]), random.choice([2, 3, 4])
+    working = [{"type": "text", "content": "One wavelength is the distance for one complete wave: crest to next crest."},
+               _lt(rf"\lambda = {_n(wl)}\ \mathrm{{m}}")]
+    q = _numeric("The graph shows water waves at one instant.\n\nWhat is the wavelength of the waves?", wl,
+                 [(wl / 2, "That is crest to trough, which is only half a wave."),
+                  (n * wl, "That is the length of the whole wave train, not of one wave.")], "m", working, "Wave Graphs")
+    q.metadata["main_figure"] = _graph(*_sine(A, wl, n), "Distance (m)", "Height of water (m)", wl / 4, A / 2)
+    return q
+
+
+def gen_frequency_from_graph(level="S3"):
+    T, n = random.choice([0.2, 0.25, 0.5, 2, 4, 5]), random.choice([3, 4, 5, 6])
+    t, f = round(n * T, 4), round(1 / T, 4)
+    working = [{"type": "text", "content": f"Count the complete waves: N = {n}. Read the total time: t = {_n(t)} s."},
+               _lt(r"f = \frac{N}{t}"), _lt(rf"f = \frac{{{n}}}{{{_n(t)}}}"), _lt(rf"f = {_n(f)}\ \mathrm{{Hz}}")]
+    q = _numeric("The graph shows how the height of the water at one point changes with time.\n\n"
+                 "Calculate the frequency of the waves.", f,
+                 [(n, "That is the number of waves. Divide it by the time."), (T, "That is the period, not the frequency."),
+                  (t / n, "You divided the time by the number of waves. f = N/t.")], "Hz", working, "Wave Graphs",
+                 scaffold=[{"question": "How many complete waves are on the graph?", "answer": n},
+                           {"question": "What total time does the graph show, in seconds?", "answer": t}])
+    q.metadata["main_figure"] = _graph(*_sine(1, T, n), "Time (s)", "Height of water (m)", T / 2, 0.5)
+    return q
+
+
+def gen_read_line_graph(level="S3"):
+    thing, unit, v = random.choice([("a ripple across a water tank", "cm", 12), ("a ripple across a water tank", "cm", 8),
+                                    ("a pulse along a long spring", "m", 1.5), ("a pulse along a long rope", "m", 2),
+                                    ("a water wave along a canal", "m", 3)])
+    ts = [0, 2, 4, 6, 8, 10]
+    ds = [v * t for t in ts]
+    t = random.choice([3, 5, 7, 9])
+    d = v * t
+    working = [{"type": "text", "content": f"Go up from {t} s to the line, then across to the distance axis: {_n(d)} {unit}."}]
+    q = _numeric(f"The line graph shows how far {thing} has travelled at different times.\n\n"
+                 f"Use the graph to find the distance travelled after {t} s.", d,
+                 [(v * (t - 1), "Check the time: you read the point before the one asked for."),
+                  (v * (t + 1), "Check the time: you read the point after the one asked for.")], unit, working, "Wave Graphs")
+    q.metadata["main_figure"] = _graph(ts, ds, "Time (s)", f"Distance ({unit})", 1, v * 2, markers=True)
+    return q
+
+
+def generate_wave_graphs_s3(level="S3"):
+    return random.choice([gen_amplitude_from_graph, gen_wavelength_from_graph, gen_frequency_from_graph, gen_read_line_graph])(level)
