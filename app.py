@@ -81,6 +81,21 @@ if not user:
     render_auth()
     st.stop()
 
+# ── Deep links: ?level=S3&unit=Waves&topic=Diffraction&style=Waves+After+a+Gap opens that practice
+# question (used by the learning outcomes lists). The parameters survive the login form.
+
+if "level" in st.query_params:
+    _level = st.query_params.get("level")
+    if _level in QUAL_REGISTRY:
+        for _flag in ("show_change_password", "show_dashboard", "show_student_dashboard", "show_revision_guide",
+                      "show_assignments", "show_teacher_assignments"):
+            st.session_state.pop(_flag, None)
+        st.session_state.qualification = _level
+        st.session_state.revision_goto = {"unit": st.query_params.get("unit", ""),
+                                          "question_type": st.query_params.get("topic", ""),
+                                          "sub_type": st.query_params.get("style")}
+    st.query_params.clear()
+
 # ── Change password page ──────────────────────────────────────────────────────
 
 if st.session_state.get("show_change_password"):
@@ -275,6 +290,8 @@ if goto and goto["unit"] in get_topics(qualification):
     st.session_state[f"mode_{qualification}"] = "Practice"
     st.session_state[f"unit_{qualification}"] = goto["unit"]
     st.session_state[f"qtype_{qualification}_{goto['unit']}"] = goto["question_type"]
+    if goto.get("sub_type") in (get_sub_types(qualification, goto["unit"], goto["question_type"]) or []):
+        st.session_state[f"style_{qualification}_{goto['unit']}_{goto['question_type']}"] = goto["sub_type"]
 mode = st.radio("Mode", mode_options, horizontal=True, key=f"mode_{qualification}")
 
 if st.session_state.get("mode") != mode:
@@ -438,7 +455,7 @@ if question_set == "Exam style":
 
 sub_types = get_sub_types(qualification, topic, question_type)
 if sub_types and mode != "Test":
-    sub_type = st.selectbox("Question Style", sub_types)
+    sub_type = st.selectbox("Question Style", sub_types, key=f"style_{qualification}_{topic}_{question_type}")
     if st.session_state.get("last_sub_type") != sub_type:
         st.session_state.last_sub_type = sub_type
         reset_test()
