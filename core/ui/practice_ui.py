@@ -10,6 +10,7 @@ from core.data.examples import (
     example_for_question, format_example, get_canonical_question, notes_for,
 )
 from utils.notes import format_math
+from core.ui.equation_sheet import render_equation_button
 
 
 def _render_notes(question, label="📚 Notes"):
@@ -260,6 +261,7 @@ def clear_question_state():
 
 def render_question(question, user_id, qualification):
     """One question with its answer boxes and feedback, single or multi-part."""
+    render_equation_button(question, qualification, question.qid)
     if question.is_scenario:
         _render_scenario(question, user_id, qualification)
     else:

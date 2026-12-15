@@ -10,6 +10,7 @@ from core.ui.graph_mcq_ui import render_main_graph, render_option_grid
 from utils.answer_format import format_answer
 from utils.diagrams import diagram_markdown as question_diagram_markdown
 from utils.notes import format_math
+from core.ui.equation_sheet import render_equation_button
 from core.ui.test_nav import GO_BACK_HINT, nav_buttons, refill
 from core.ui.written_ui import SELF_MARK_NOTE, written_test_response
 from utils.scoring import item_marks, score_of
@@ -186,6 +187,7 @@ def _not_ready(q):
 
 
 def _render_single_test(test, idx, question):
+    render_equation_button(question, st.session_state.get("qualification"), f"test_{idx}")
     st.markdown(question.question_text)
     render_diagram(question)
     st.write("")
@@ -211,6 +213,7 @@ def _render_single_test(test, idx, question):
 
 def _render_scenario_test(test, idx, question):
     """Treat each scored scenario part as a separate test question. Explain parts are skipped."""
+    render_equation_button(question, st.session_state.get("qualification"), f"test_{idx}")
     scored_parts = _scored_parts(question)
     part_idx_key, part_answers_key = _scenario_keys(idx)
     st.session_state.setdefault(part_idx_key, 0)
