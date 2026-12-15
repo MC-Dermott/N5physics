@@ -898,6 +898,8 @@ QUAL_REGISTRY = {
                 "Name → Symbol":      gen_name_to_symbol,
             },
             "Rearranging Relationships": rearranging["AH"],
+            "Proportional Thinking": skills_proportional.GENERATORS,
+            "Inverse Square Laws": skills_proportional.INVERSE_SQUARE_AH,
         },
     },
 }

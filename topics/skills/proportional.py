@@ -85,6 +85,55 @@ ENTRIES = [
     {"higher": True, "y": _v("charge stored", "Q", "mC"), "x": _v("voltage", "V", "V"), "n": 1, "xs": [2, 4, 6, 8, 10], "ks": [2, 5, 10],
      "ctx": "A student charges a capacitor to different voltages and measures the charge stored on it each time.",
      "k": ("the capacitance, C", "mF", ["the resistance, R", "the energy, E", "the current, I"])},
+    # ── Advanced Higher only ──
+    {"ah": True, "y": _v("torque", "τ", "N m"), "x": _v("angular acceleration", "α", "rad/s²"), "n": 1, "xs": [0.5, 1, 1.5, 2, 2.5], "ks": [0.5, 1, 2, 4],
+     "ctx": "A student applies different torques to a flywheel and measures its angular acceleration each time.",
+     "k": ("the moment of inertia, I", "kg m²", ["the angular momentum, L", "the radius, r", "the angular velocity, ω"])},
+    {"ah": True, "y": _v("angular momentum", "L", "kg m²/s"), "x": _v("angular velocity", "ω", "rad/s"), "n": 1, "xs": [1, 2, 3, 4, 5], "ks": [0.2, 0.5, 2],
+     "ctx": "A student spins a turntable at different angular velocities and calculates its angular momentum each time.",
+     "k": ("the moment of inertia, I", "kg m²", ["the torque, τ", "the radius, r", "the angular acceleration, α"])},
+    {"ah": True, "y": _v("linear speed", "v", "m/s"), "x": _v("distance from the axis", "r", "m"), "n": 1, "xs": [0.1, 0.2, 0.3, 0.4, 0.5], "ks": [2, 5, 10],
+     "ctx": "Points at different distances from the axis of a rotating disc move at different speeds. The disc rotates at a steady rate.",
+     "k": ("the angular velocity, ω", "rad/s", ["the angular acceleration, α", "the period, T", "the torque, τ"])},
+    {"ah": True, "y": _v("torque", "τ", "N m"), "x": _v("force", "F", "N"), "n": 1, "xs": [10, 20, 30, 40, 50], "ks": [0.2, 0.5, 1],
+     "ctx": "A student applies different forces at the same point on a spanner, at right angles to it, and calculates the torque.",
+     "k": ("the perpendicular distance from the axis, r", "m", ["the moment of inertia, I", "the angular momentum, L", "the work done, Ew"])},
+    {"ah": True, "y": _v("rotational kinetic energy", "Ekr", "J"), "x": _v("angular velocity", "ω", "rad/s"), "n": 2, "xs": [1, 2, 3, 4, 5], "ks": [0.5, 1, 2.5],
+     "ctx": "A flywheel is spun at different angular velocities. A student calculates its rotational kinetic energy each time.",
+     "k": ("½I, half the moment of inertia", "kg m²", ["I, the moment of inertia", "the torque, τ", "the angular momentum, L"])},
+    {"ah": True, "y": _v("radial acceleration", "ar", "m/s²"), "x": _v("angular velocity", "ω", "rad/s"), "n": 2, "xs": [1, 2, 3, 4, 5], "ks": [0.5, 1, 2],
+     "ctx": "A mass moves in a circle of fixed radius at different angular velocities. A student calculates the radial acceleration each time.",
+     "k": ("the radius, r", "m", ["the speed, v", "the period, T", "the mass, m"])},
+    {"ah": True, "y": _v("centripetal force", "F", "N"), "x": _v("angular velocity", "ω", "rad/s"), "n": 2, "xs": [1, 2, 3, 4, 5], "ks": [0.2, 0.5, 1],
+     "ctx": "A mass on a string moves in a horizontal circle at different angular velocities. A student measures the tension (centripetal force).",
+     "k": ("m × r, the mass × the radius", "kg m", ["m ÷ r", "the speed, v", "the angular momentum, L"])},
+    {"ah": True, "y": _v("radial acceleration", "ar", "m/s²"), "x": _v("speed", "v", "m/s"), "n": 2, "xs": [2, 4, 6, 8, 10], "ks": [0.5, 1, 2],
+     "ctx": "A car drives round a circular bend of fixed radius at different speeds. A student calculates the radial acceleration each time.",
+     "k": ("1 ÷ r, the reciprocal of the radius", "1/m", ["r, the radius", "the mass, m", "the angular velocity, ω"])},
+    {"ah": True, "y": _v("radial acceleration", "ar", "m/s²"), "x": _v("radius", "r", "m"), "n": -1, "xs": [0.5, 1, 2, 4, 5], "ks": [4, 9, 16],
+     "ctx": "A car drives round bends of different radii at the same speed. A student calculates the radial acceleration for each bend.",
+     "k": ("v², the speed squared", "m²/s²", ["the speed, v", "the angular velocity, ω", "the radius, r"])},
+    {"ah": True, "y": _v("angular velocity", "ω", "rad/s"), "x": _v("moment of inertia", "I", "kg m²"), "n": -1, "xs": [0.5, 1, 2, 4, 5], "ks": [2, 4, 10],
+     "ctx": "A skater's angular momentum stays the same as she changes her moment of inertia by moving her arms. A student calculates her angular velocity for different moments of inertia.",
+     "k": ("the angular momentum, L", "kg m²/s", ["the torque, τ", "the angular acceleration, α", "the radius, r"])},
+    {"ah": True, "y": _v("photon energy", "E", "10⁻¹⁹ J"), "x": _v("frequency", "f", "10¹⁴ Hz"), "n": 1, "xs": [4, 5, 6, 7, 8], "ks": [6.63],
+     "ctx": "A student calculates the energy of photons of different frequencies.",
+     "k": ("the Planck constant, h", "10⁻³⁴ J s", ["the work function, W", "the wavelength, λ", "the speed of light, c"])},
+    {"ah": True, "y": _v("wavelength", "λ", "10⁻¹⁰ m"), "x": _v("momentum", "p", "10⁻²⁴ kg m/s"), "n": -1, "xs": [1, 2, 2.5, 5, 10], "ks": [6.63],
+     "ctx": "A student calculates the de Broglie wavelength of electrons with different momenta.",
+     "k": ("the Planck constant, h", "10⁻³⁴ J s", ["the kinetic energy, Ek", "the frequency, f", "the speed of light, c"])},
+    {"ah": True, "y": _v("gravitational field strength", "g", "N/kg"), "x": _v("distance from the centre of a planet", "r", "10⁶ m"), "n": -2, "xs": [2, 4, 5, 8, 10], "ks": [100, 400],
+     "ctx": "A student calculates the gravitational field strength at different distances from the centre of a planet.",
+     "k": ("GM, the gravitational constant × the mass of the planet", "N/kg × (10⁶ m)²", ["the mass of the planet, M", "G, the gravitational constant", "the radius of the planet, R"])},
+    {"ah": True, "y": _v("apparent brightness", "b", "W/m²"), "x": _v("distance", "d", "m"), "n": -2, "xs": [1, 2, 4, 5, 10], "ks": [100, 400],
+     "ctx": "A student measures the apparent brightness of a small lamp at different distances from it.",
+     "k": ("L ÷ 4π, the luminosity divided by 4π", "W", ["L × 4π", "the luminosity, L", "4πd²"])},
+    {"ah": True, "y": _v("wave energy", "E", "μJ"), "x": _v("amplitude", "A", "mm"), "n": 2, "xs": [1, 2, 3, 4, 5], "ks": [2, 5, 10],
+     "ctx": "A student measures the energy carried by waves of different amplitudes.",
+     "k": ("the constant k, where E = kA²", "μJ/mm²", ["the wavelength, λ", "the frequency, f", "the wave speed, v"])},
+    {"ah": True, "y": _v("fringe separation", "Δx", "mm"), "x": _v("distance to the screen", "D", "m"), "n": 1, "xs": [0.5, 1, 1.5, 2, 2.5], "ks": [1, 2, 3],
+     "ctx": "In a double-slit experiment a student measures the fringe separation at different distances D from the slits to the screen.",
+     "k": ("λ ÷ d, the wavelength ÷ the slit separation", "mm/m", ["λ × d", "d ÷ λ", "the slit separation, d"])},
 ]
 
 
@@ -98,7 +147,10 @@ def _sup(n):
 
 
 def _ent(level):
-    return [e for e in ENTRIES if level == "Higher" or not e.get("higher")]
+    if level == "AH":      # AH pupils know the Higher relationships too, but most questions use the AH ones
+        ah = [e for e in ENTRIES if e.get("ah")]
+        return ah * 2 + [e for e in ENTRIES if e.get("higher")]
+    return [e for e in ENTRIES if level == "Higher" and not e.get("ah") or not e.get("higher") and not e.get("ah")]
 
 
 def _data(e, k=None):
@@ -217,12 +269,12 @@ def gen_choose_axes(level="N5"):
     k, xs, ys = _data(e)
     n = e["n"]
     yn, xn = e["y"]["s"], e["x"]["s"]
-    powers = (1, -1, 2, -2) if level == "Higher" else (1, -1)
+    powers = (1, -1, 2, -2) if level in ("Higher", "AH") else (1, -1)
     cands = [(yp, xp) for yp in (1, -1) for xp in powers]
     bad = [(yp, xp) for yp, xp in cands if not _through_origin(_plotted(ys, yp), _plotted(xs, xp))]
     correct = (1, n)
     random.shuffle(bad)
-    bad = bad[:3 if level == "Higher" else 2]
+    bad = bad[:3 if level in ("Higher", "AH") else 2]
     lab = lambda yp, xp: f"{_pw(yn, yp)} against {_pw(xn, xp)}"
     why = lambda yp, xp: f"That graph is a curve, not a straight line through the origin: {_rule(e)}"
     q = _classify(
@@ -252,10 +304,10 @@ def gen_name_relationship(level="N5"):
         fig = _fig(_axis(e["x"], n), _axis(e["y"], 1), _plotted(xs, n), ys, line=True)
         text = f"{e['ctx']} The graph shows the results.\n\n**Which statement describes the relationship between {yn} and {xn}?**"
     correct = _const_text(e, n)
-    others = [p for p in ((1, -1, 2, -2) if level == "Higher" else (1, -1)) if p != n]
+    others = [p for p in ((1, -1, 2, -2) if level in ("Higher", "AH") else (1, -1)) if p != n]
     dis = [{"value": _const_text(e, p), "mistake": f"That is the relationship for {_rule(dict(e, n=p)).split(':')[0].split(' is ', 1)[1] if False else ''}"} for p in others]
     dis = [{"value": _const_text(e, p), "mistake": f"Check what happens when {xn} doubles. {_rule(e)} So {correct}, not {_const_text(e, p)}."} for p in others]
-    if level != "Higher":
+    if level not in ("Higher", "AH"):
         dis += [{"value": f"{yn} + {xn} = constant", "mistake": f"Adding is not proportion. {_rule(e)} So {correct}."},
                 {"value": f"{yn} − {xn} = constant", "mistake": f"Subtracting is not proportion. {_rule(e)} So {correct}."}]
     random.shuffle(dis)
@@ -290,6 +342,22 @@ _CMP = {  # (y, x, n): compare the gradient with the relationships sheet
     ("I", "d", -2): "For a point source I = k ÷ d². Rearranging gives k = I × d², so the gradient is the constant k.",
     ("Ep", "h", 1): "Compare with Ep = mgh. Rearranging gives mg = Ep ÷ h, so the gradient is a weight (mg).",
     ("p", "v", 1): "Compare with p = mv. Rearranging gives m = p ÷ v, so the gradient is a mass.",
+    ("τ", "α", 1): "Compare with τ = Iα. Rearranging gives I = τ ÷ α, so the gradient is the moment of inertia.",
+    ("L", "ω", 1): "Compare with L = Iω. Rearranging gives I = L ÷ ω, so the gradient is the moment of inertia.",
+    ("v", "r", 1): "Compare with v = rω. Rearranging gives ω = v ÷ r, so the gradient is the angular velocity.",
+    ("τ", "F", 1): "Compare with τ = Fr. Rearranging gives r = τ ÷ F, so the gradient is the perpendicular distance r.",
+    ("Ekr", "ω", 2): "Compare with Ek = ½Iω². Rearranging gives ½I = Ek ÷ ω², so the gradient is half the moment of inertia.",
+    ("ar", "ω", 2): "Compare with ar = rω². Rearranging gives r = ar ÷ ω², so the gradient is the radius.",
+    ("F", "ω", 2): "Compare with F = mrω². Rearranging gives mr = F ÷ ω², so the gradient is the mass × the radius.",
+    ("ar", "v", 2): "Compare with ar = v² ÷ r. Rearranging gives 1 ÷ r = ar ÷ v², so the gradient is the reciprocal of the radius.",
+    ("ar", "r", -1): "Compare with ar = v² ÷ r. The gradient is ar × r, which is v², the speed squared.",
+    ("ω", "I", -1): "Compare with L = Iω. The gradient is ω × I, which is the angular momentum L.",
+    ("E", "f", 1): "Compare with E = hf. Rearranging gives h = E ÷ f, so the gradient is the Planck constant.",
+    ("λ", "p", -1): "Compare with λ = h ÷ p. The gradient is λ × p, which is the Planck constant h.",
+    ("g", "r", -2): "Compare with g = GM ÷ r². The gradient is g × r², which is GM.",
+    ("b", "d", -2): "Compare with b = L ÷ 4πd². The gradient is b × d², which is L ÷ 4π.",
+    ("E", "A", 2): "Compare with E = kA². Rearranging gives k = E ÷ A², so the gradient is the constant k.",
+    ("Δx", "D", 1): "Compare with Δx = λD ÷ d. Rearranging gives λ ÷ d = Δx ÷ D, so the gradient is the wavelength ÷ the slit separation.",
     ("Q", "V", 1): "Compare with Q = CV. Rearranging gives C = Q ÷ V, so the gradient is a capacitance.",
 }
 
@@ -398,7 +466,7 @@ def gen_isl_factor(level="Higher"):
              (m, "The quantity gets smaller as the distance increases, so it is divided, not multiplied."),
              (m ** 2, "The quantity gets smaller as the distance increases, so it is divided, not multiplied.")]
     dis = [{"value": _factor_phrase(f), "mistake": why} for f, why in wrong]
-    q = _classify(text, correct, dis, "Higher", qtype="Inverse Square Laws: Changing the Distance", topic="Skills")
+    q = _classify(text, correct, dis, level, qtype="Inverse Square Laws: Changing the Distance", topic="Skills")
     q.working = [{"type": "text", "content": "For an inverse square law, quantity ∝ 1/distance², so quantity × distance² = constant."},
                  {"type": "text", "content": f"Distance × {_fmt(m)} means 1/distance² is multiplied by 1/{_fmt(m)}² = {_fmt(right)}. **{correct}.**"}]
     return q
@@ -430,7 +498,36 @@ def gen_isl_calc(level="Higher"):
             break
     return make_question(text, ans, opts, "W/m²",
                          scaffold=[{"question": f"Work out the constant k = I × d² (W)", "answer": kk, "unit": "W"}],
-                         notes=NOTES, topic="Skills", question_type="Inverse Square Laws: Calculation", level="Higher")
+                         notes=NOTES, topic="Skills", question_type="Inverse Square Laws: Calculation", level=level)
+
+
+def gen_isl_gravity(level="AH"):
+    """g at a multiple of the planet's radius from its centre: g₁r₁² = g₂r₂²."""
+    g1 = random.choice([3.7, 9.8, 24.8, 1.6])
+    f = random.choice([2, 3, 4, 5])
+    text = (f"The gravitational field strength at the surface of a planet, a distance R from its centre, is {_fmt(g1)} N/kg.\n\n"
+            f"**Calculate the gravitational field strength at a distance of {f}R from the centre of the planet.**")
+    ans = g1 / f ** 2
+    wrong = [(g1 / f, "That uses inverse proportion. Gravity follows an inverse **square** law: g × r² = constant."),
+             (g1 / (f - 1) ** 2, f"The distance from the centre is {f}R, not {f - 1}R: the surface is already R from the centre."),
+             (g1 * f ** 2, "Gravitational field strength falls with distance, so divide by the square of the factor."),
+             (g1 * f, "Gravitational field strength falls with distance, so divide.")]
+    opts, seen = [{"value": ans, "mistake": None,
+                   "working": [{"type": "text", "content": "g₁r₁² = g₂r₂²  (g = GM ÷ r², so g × r² = GM is constant)"},
+                               {"type": "text", "content": f"{_fmt(g1)} × R² = g₂ × ({f}R)²"},
+                               {"type": "text", "content": f"g₂ = {_fmt(g1)} ÷ {f ** 2} = {_fmt(ans)} N/kg"}]}], [ans]
+    for v, why in wrong:
+        if all(abs(v - s_) > 0.04 * abs(s_) for s_ in seen) and v > 0:
+            seen.append(v); opts.append({"value": v, "mistake": why, "working": []})
+        if len(opts) == 4:
+            break
+    return make_question(text, ans, opts, "N/kg",
+                         scaffold=[{"question": "By what factor does 1/r² change when r is multiplied by " + str(f) + "? (give it as a decimal)", "answer": 1 / f ** 2, "unit": ""}],
+                         notes=NOTES, topic="Skills", question_type="Inverse Square Laws: Calculation", level=level)
+
+
+def gen_isl_calc_ah(level="AH"):
+    return random.choice([gen_isl_calc, gen_isl_gravity])(level=level)
 
 
 GENERATORS = {
@@ -438,6 +535,11 @@ GENERATORS = {
     "Name the Relationship": gen_name_relationship,
     "What the Gradient Equals": gen_gradient_meaning,
     "Gradient Value": gen_gradient_value,
+}
+INVERSE_SQUARE_AH = {
+    "Changing the Distance": gen_isl_factor,
+    "Calculation": gen_isl_calc_ah,
+    "Choose the Axes": gen_choose_axes,
 }
 INVERSE_SQUARE = {
     "Changing the Distance": gen_isl_factor,
