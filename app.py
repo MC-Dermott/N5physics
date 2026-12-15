@@ -35,6 +35,9 @@ st.set_page_config(page_title="Physics Practice", layout="centered")
 
 initialise_session()
 
+from core.ui.pen_ui import render_pen
+render_pen()
+
 
 def _do_logout():
     for key in ["user", "qualification", "last_qualification",
