@@ -263,6 +263,7 @@ from topics.exam_style import (
 )
 
 from topics.skills.rearranging import GENERATORS as rearranging
+from topics.skills import proportional as skills_proportional
 from topics.skills.prefixes import (
     gen_name_to_power,
     gen_power_to_name,
@@ -605,6 +606,7 @@ QUAL_REGISTRY = {
                 "Name → Symbol":      gen_name_to_symbol,
             },
             "Rearranging Relationships": rearranging["N5"],
+            "Proportional Thinking": skills_proportional.GENERATORS,
             "Definitions": skills_n5_definitions,
         },
     },
@@ -769,6 +771,8 @@ QUAL_REGISTRY = {
         },
         "Skills": {
             "Rearranging Relationships": rearranging["Higher"],
+            "Proportional Thinking": skills_proportional.GENERATORS,
+            "Inverse Square Laws": skills_proportional.INVERSE_SQUARE,
         },
     },
     "Crash Higher": {
