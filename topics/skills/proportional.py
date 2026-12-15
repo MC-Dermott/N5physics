@@ -269,6 +269,44 @@ def gen_name_relationship(level="N5"):
     return q
 
 
+_CMP = {  # (y, x, n): compare the gradient with the relationships sheet
+    ("V", "I", 1): "Compare with V = IR. Rearranging gives R = V ÷ I, so the gradient is a resistance.",
+    ("d", "t", 1): "Compare with d = v̄t. Rearranging gives v̄ = d ÷ t, so the gradient is an average speed.",
+    ("Q", "t", 1): "Compare with Q = It. Rearranging gives I = Q ÷ t, so the gradient is a current.",
+    ("F", "a", 1): "Compare with F = ma. Rearranging gives m = F ÷ a, so the gradient is a mass.",
+    ("E", "t", 1): "Compare with P = E ÷ t. The gradient is E ÷ t, so it is a power.",
+    ("Ew", "d", 1): "Compare with Ew = Fd. Rearranging gives F = Ew ÷ d, so the gradient is a force.",
+    ("Eh", "ΔT", 1): "Compare with Eh = cmΔT. Rearranging gives cm = Eh ÷ ΔT, so the gradient is the specific heat capacity × the mass.",
+    ("p", "T", 1): "For a fixed volume of gas, p ÷ T is constant (p₁ ÷ T₁ = p₂ ÷ T₂). The gradient is that constant, p ÷ T.",
+    ("V", "T", 1): "For a gas at constant pressure, V ÷ T is constant (V₁ ÷ T₁ = V₂ ÷ T₂). The gradient is that constant, V ÷ T.",
+    ("p", "V", -1): "For a fixed mass of gas at constant temperature, p × V is constant (p₁V₁ = p₂V₂). The gradient is that constant, p × V.",
+    ("I", "R", -1): "Compare with V = IR. The gradient is I × R, which is a voltage.",
+    ("f", "λ", -1): "Compare with v = fλ. The gradient is f × λ, which is a wave speed.",
+    ("t", "v", -1): "Compare with d = v̄t. The gradient is t × v, which is a distance.",
+    ("a", "m", -1): "Compare with F = ma. The gradient is a × m, which is a force.",
+    ("p", "A", -1): "Compare with p = F ÷ A. Rearranging gives F = p × A, so the gradient is a force.",
+    ("Ek", "v", 2): "Compare with Ek = ½mv². Rearranging gives ½m = Ek ÷ v², so the gradient is half the mass.",
+    ("P", "I", 2): "Compare with P = I²R. Rearranging gives R = P ÷ I², so the gradient is a resistance.",
+    ("I", "d", -2): "For a point source I = k ÷ d². Rearranging gives k = I × d², so the gradient is the constant k.",
+    ("Ep", "h", 1): "Compare with Ep = mgh. Rearranging gives mg = Ep ÷ h, so the gradient is a weight (mg).",
+    ("p", "v", 1): "Compare with p = mv. Rearranging gives m = p ÷ v, so the gradient is a mass.",
+    ("Q", "V", 1): "Compare with Q = CV. Rearranging gives C = Q ÷ V, so the gradient is a capacitance.",
+}
+
+
+def _why(e):
+    """Explains the gradient from the quantities it is made of, then compares with the relationships sheet."""
+    n, y, x = e["n"], e["y"], e["x"]
+    xs_ = _pw(x["s"], n)
+    if n > 0:
+        base = (f"The gradient is the change in {y['n']} ÷ the change in {x['n'] if n == 1 else x['s'] + '²'} "
+                f"({y['u']} ÷ {_punit(x['u'], n)}), so on this graph it is {y['n']} ÷ {x['n']}{' squared' if n == 2 else ''}.")
+    else:
+        base = (f"The gradient is the change in {y['n']} ÷ the change in {xs_}, which works out as "
+                f"{y['n']} × {x['n']}{' squared' if n == -2 else ''}.")
+    return f"{base} {_CMP[(y['s'], x['s'], n)]}"
+
+
 # ── 3. What the gradient equals ──────────────────────────────────────────────
 
 def gen_gradient_meaning(level="N5"):
@@ -278,10 +316,10 @@ def gen_gradient_meaning(level="N5"):
     name, unit, bad = e["k"]
     fig = _fig(_axis(e["x"], n), _axis(e["y"], 1), _plotted(xs, n), ys, line=True)
     q = _classify(f"{e['ctx']} The graph shows the results. It is a straight line through the origin.\n\n**What is the gradient of the graph equal to?**",
-                  name, [{"value": b, "mistake": f"The gradient is the constant in the relationship, {_const_text(e, n)}. Here that is {name}."} for b in bad],
+                  name, [{"value": b, "mistake": f"{_why(e)} So the gradient is {name}, not {b}."} for b in bad],
                   level, figure=fig, qtype="What the Gradient Equals")
-    q.working = [{"type": "text", "content": f"The line goes through the origin, so {yn} = (gradient) × {_pw(xn, n)}. That means gradient = {yn} ÷ {_pw(xn, n)}."},
-                 {"type": "text", "content": f"Compare with the equation that links them: the gradient is **{name}**."}]
+    q.working = [{"type": "text", "content": _why(e)},
+                 {"type": "text", "content": f"So the gradient is **{name}**."}]
     return q
 
 
@@ -309,7 +347,8 @@ def gen_gradient_value(level="N5"):
     opts, seen = [{"value": grad, "mistake": None,
                    "working": [{"type": "text", "content": "gradient = (y₂ − y₁) ÷ (x₂ − x₁)"},
                                {"type": "text", "content": f"gradient = ({_fmt(y2)} − {_fmt(y1)}) ÷ ({_fmt(x2)} − {_fmt(x1)})"},
-                               {"type": "text", "content": f"gradient = {_fmt(dy)} ÷ {_fmt(dx)} = {_fmt(grad)} {unit}"}]}], [grad]
+                               {"type": "text", "content": f"gradient = {_fmt(dy)} ÷ {_fmt(dx)} = {_fmt(grad)} {unit}"},
+                               {"type": "text", "content": _why(e)}]}], [grad]
     for v, why in cands:
         if all(abs(v - s) > 0.04 * abs(s) for s in seen) and v > 0:
             seen.append(v)
